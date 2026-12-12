@@ -12,7 +12,7 @@ export default function MissionCards() {
   return (
     <section className="relative overflow-hidden bg-cream-100 py-[72px] lg:py-[120px]">
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {CARDS.map((c, i) => (
             <motion.div
               key={c.title}

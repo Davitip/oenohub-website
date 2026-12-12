@@ -1,0 +1,176 @@
+/* Tour playback and the static state share the same map and controls. */
+.atlas { --tour-time: 4.5s; --ease-arrive: cubic-bezier(.19, .85, .25, 1); }
+.tour-control {
+  position: absolute;
+  top: 1.8%;
+  right: 1.8%;
+  width: clamp(44px, 3.7vw, 58px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--forest);
+  background: var(--paper);
+  border-radius: 50%;
+  transition: background-color .17s, scale .15s;
+}
+.tour-control:hover { background-color: #fffaf3; }
+.tour-control:active { scale: .94; }
+.tour-ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke: #b7b69e; }
+.tour-clock { stroke: var(--persimmon); stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 1; }
+.atlas[data-tour="paused"] .tour-control > svg:last-child { margin-left: 2px; }
+.winery-light { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.atlas .map-pin[data-selected=true] {
+  background: #be3d08;
+  color: #fffdf3;
+  box-shadow: 0 0 0 2px #fff9e8, 0 3px 11px #32200c80;
+}
+.map-pin:focus-visible { outline-color: #fff; outline-offset: 6px; }
+.map-pin:active { scale: .96; }
+.stage-index button[data-selected=true] .stage-index-no { color: #ac360b; }
+.atlas-shelf .shelf-links { min-width: 0; }
+@media (max-width: 520px) {
+  .tour-control { top: -.4%; right: 2.8%; }
+  .shelf-links:not(:has(img)) { flex-wrap: nowrap; gap: clamp(6px,3vw,13px); }
+  .shelf-links:not(:has(img)) a { font-size: clamp(13px,3.72vw,17px); line-height: 1.25; text-wrap: balance; }
+}
+@media (max-width: 359px) {
+  .shelf-links:has(img) { gap: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas { --tour-play: paused; }
+  .atlas[data-running=true] { --tour-play: running; }
+  .tour-clock { animation: timer var(--tour-time) linear both; }
+  .winery-light *, .tour-clock, .atlas .map-pin::before { animation-play-state: var(--tour-play) !important; }
+  /* Never replace a focused or hovered company link. */
+  .atlas:has(.shelf-links:focus-within, .map-pin:focus, .stage-index:focus-within) .tour-clock {
+    animation-play-state: paused !important;
+  }
+  @media (hover: hover) {
+    .atlas:has(.map-pin:hover, .stage-index:hover, .shelf-links:hover) .tour-clock { animation-play-state: paused !important; }
+  }
+  #atlas-heading { animation: atlas-in .36s var(--ease-arrive) backwards; }
+  .stage-index button { animation: atlas-in .32s var(--ease-arrive) backwards; }
+  .stage-index button:nth-child(2) { animation-delay: 50ms; }
+  .stage-index button:nth-child(3) { animation-delay: 100ms; }
+  .stage-index button:nth-child(4) { animation-delay: 150ms; }
+  .stage-index button > span:not(.stage-index-no) { transition: translate .19s ease-out; }
+  .stage-index button[data-selected=true] > span:not(.stage-index-no) { translate: .18em; }
+  .map-pin::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    opacity: 0;
+    border: 2px solid #fff9ec;
+  }
+  .map-pin[data-selected=true]::before { animation: pin-call 1.25s .18s ease-out 2; }
+  .selection-dot { transition: scale .18s var(--ease-arrive), opacity .13s; }
+  .stage-index [data-selected=false] .selection-dot { scale: .25; }
+  .shelf-links > * { animation: shelf-in .26s var(--ease-arrive) backwards; }
+  .shelf-links a:nth-of-type(2) { animation-delay: .045s; }
+  .shelf-links a:nth-of-type(3) { animation-delay: .09s; }
+  .wine-trail { animation: fade-trail 2.35s ease-out both; }
+  .wine-trail path { stroke-dasharray: 1; animation: timer .83s ease-in-out both; }
+  .wine-trail .trail-tip { stroke-dasharray: .052 1; animation-name: pass-tip; }
+  .swallows { animation: fly-by 4.3s linear both; }
+  .wing { animation: flap .62s ease-in-out 10 alternate; }
+  .swallows g:nth-child(2) .wing { animation-delay: -.2s; animation-duration: .51s; }
+  .swallows g:nth-child(3) .wing { animation-delay: -.46s; }
+  .vine-sun { animation: sun-pass 4.4s ease-in-out both; }
+  .steel-shine { animation: glint 1.55s .45s ease-in-out both; }
+  .cellar-light { animation: lamp 3.5s .4s ease-in-out both; }
+  .lamp-light { animation: lamp 3.7s .44s ease-in-out both; }
+  .truck-light { animation: headlights 3.65s .57s ease-in-out both; }
+  .stage-shade[data-state=open] { animation: shade .2s ease-out both; }
+  .stage-shade[data-state=closed] { animation: unshade .16s ease-in both; }
+  .stage-detail[data-state=closed] { animation: leave-right .16s ease-in both; }
+  .stage-detail[data-state=open] li { animation: atlas-in .28s .11s var(--ease-arrive) backwards; }
+  .stage-detail[data-state=open] li:nth-child(2) { animation-delay: .15s; }
+  .stage-detail[data-state=open] li:nth-child(3) { animation-delay: .19s; }
+  .mobile-nav { animation: nav-in .22s ease-out backwards; }
+  .nav-veil { animation: shade .15s ease-out; }
+  @media (max-width: 759px) {
+    .stage-detail[data-state=closed] { animation-name: leave-down; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-control, .winery-light { display: none; }
+  .atlas .map-pin:is(:hover,:focus-visible), .atlas-scene:has(.stage-index:is(:hover,:focus-within)) .map-pin[data-selected=true] { scale: 1; }
+}
+@keyframes timer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes atlas-in { from { opacity: .18; transform: translateY(14px); } }
+@keyframes shelf-in { from { opacity: 0; transform: translateY(7px); } }
+@keyframes pin-call {
+  from { opacity: .92; scale: .92; }
+  to { opacity: 0; scale: 1.85; }
+}
+@keyframes fade-trail { 0%, 42% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pass-tip { from { stroke-dashoffset: .052; } to { stroke-dashoffset: -1; } }
+@keyframes fly-by {
+  0% { transform: translate(-5%, 20%); opacity: 0; }
+  18% { opacity: .87; }
+  50% { transform: translate(15%, 5%); }
+  85% { opacity: .75; }
+  100% { transform: translate(36%, -1%); opacity: 0; }
+}
+@keyframes flap {
+  0%, 28% { d: path("M0 1 Q-6 -15 -27 -12 Q-9 -9 -2 4 L2 4 Q7 -8 25 -10 Q10 -14 0 1"); }
+  100% { d: path("M0 1 Q-13 -7 -24 9 Q-10 -1 -2 4 L2 4 Q10 -1 24 7 Q12 -7 0 1"); }
+}
+@keyframes sun-pass {
+  0% { transform: translateX(-25%); opacity: 0; }
+  45% { opacity: .38; }
+  100% { transform: translateX(40%); opacity: 0; }
+}
+@keyframes glint { to { transform: translateX(380px); } }
+@keyframes lamp { 0%, 100% { opacity: 0; } 36% { opacity: .66; } 68% { opacity: .48; } }
+@keyframes headlights { 0%, 100% { opacity: 0; } 12%, 83% { opacity: .94; } }
+@keyframes shade { from { opacity: 0; } }
+@keyframes unshade { to { opacity: 0; } }
+@keyframes leave-right { to { transform: translateX(100%); } }
+@keyframes leave-down { to { transform: translateY(100%); } }
+@keyframes nav-in { from { opacity: .3; transform: translateY(-10px); } }
+
+/* Lower sections stay readable before their first viewport entry. */
+.landing-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vw;
+  color: var(--forest);
+  padding-block: clamp(48px, 5.5vw, 97px);
+}
+html[lang] .landing-contact h2 {
+  font-size: clamp(26px, 2.6vw, 47px);
+  line-height: 1.25;
+  font-weight: 710;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.landing-contact > svg { color: #6a803f; flex: 1; min-width: 90px; max-width: 365px; }
+.landing-contact .atlas-cta { font-size: clamp(16px, 1.4vw, 22px); min-height: 46px; padding: .8em 1.6em; }
+@media (max-width: 759px) {
+  .landing-contact { flex-direction: column; gap: 22px; text-align: center; }
+  .landing-contact > svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .maker-row[data-arrived=true] a, .academy-band[data-arrived=true] .academy-body a,
+  .landing-contact[data-arrived=true] .atlas-cta {
+    animation: atlas-in .38s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .maker-row[data-arrived=true] a:nth-child(2), .academy-band[data-arrived=true] .academy-body a:nth-child(2) { animation-delay: .065s; }
+  .maker-row[data-arrived=true] a:nth-child(3) { animation-delay: .13s; }
+  .maker-row[data-arrived=true] a:nth-child(4) { animation-delay: .195s; }
+  .maker-row a img, .academy-body a > svg { transition: translate .18s ease-out; }
+  .maker-row a:is(:hover,:focus-visible) img { translate: 0 -5px; }
+  .academy-body a:is(:hover,:focus-visible) > svg { translate: 3px -3px; }
+  .atlas-film { overflow: clip; }
+  .atlas-film img { transition: opacity .3s ease-out; }
+  .atlas-film:has(button:is(:hover,:focus-visible)) img { opacity: .45; }
+  .landing-contact[data-arrived=true] > svg path:first-child {
+    stroke-dasharray: 1;
+    animation: timer .95s ease-in-out both;
+  }
+  .landing-contact[data-arrived=true] > svg path:last-child { animation: shade .4s .56s ease-out backwards; }
+}

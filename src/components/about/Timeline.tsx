@@ -1,108 +1,53 @@
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useState } from 'react'
+import * as Accordion from '@radix-ui/react-accordion'
+import { ArrowUpRight } from 'lucide-react'
+import Chapter from '@/components/Chapter'
+import { Link } from '@/components/LocalizedLink'
 import { useLang } from '@/i18n/LanguageContext'
 
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
+const scenes = ['/estate.webp', '/corks.webp', '/cellar.webp', '/casks.webp', '/edu-sommelier.png']
+const destinations = ['/ecosystem', '/ecosystem?stage=bottling', '/ecosystem?stage=winery', '/ecosystem?stage=distribution', '/education']
 
 export default function Timeline() {
-  const { d } = useLang()
-  const STAGES = d.about.timeline.stages
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.2'] })
-  const lineScale = useSpring(useTransform(scrollYProgress, [0, 1], [0, 1]), {
-    stiffness: 60,
-    damping: 20,
-  })
-
+  const { d, lang } = useLang()
+  const ka = lang === 'ka'
+  const [active, setActive] = useState('0')
+  const timeline = d.about.timeline.stages
   return (
-    <section className="relative overflow-hidden bg-cream-50 py-[72px] lg:py-[120px]">
-      <div className="mx-auto max-w-[1280px] px-6 lg:px-12">
-        {/* section header */}
-        <div className="text-center">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="text-xs font-semibold tracking-[0.22em] text-gold-600"
-          >
-            {d.about.timeline.eyebrow}
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
-            className="mt-4 font-sans text-3xl font-semibold leading-[1.15] text-ink-900 lg:text-[44px]"
-          >
-            {d.about.timeline.heading}
-          </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '-20% 0px' }}
-            transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-            className="mx-auto mt-6 h-px w-32 origin-left bg-gold-line"
-            aria-hidden="true"
-          />
-        </div>
-
-        {/* timeline */}
-        <div ref={ref} className="relative mx-auto mt-16 max-w-4xl">
-          {/* base line */}
-          <div
-            className="absolute left-4 top-0 h-full w-px bg-cream-200 md:left-1/2 md:-translate-x-1/2"
-            aria-hidden="true"
-          />
-          {/* gold drawing line */}
-          <motion.div
-            className="absolute left-4 top-0 h-full w-px origin-top bg-gold-500 md:left-1/2 md:-translate-x-1/2"
-            style={{ scaleY: lineScale }}
-            aria-hidden="true"
-          />
-
-          <ol className="flex flex-col gap-12 md:gap-16">
-            {STAGES.map((s, i) => {
-              const left = i % 2 === 0
-              return (
-                <li key={s.title} className="relative">
-                  {/* node dot */}
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, margin: '-15% 0px' }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }}
-                    className="absolute left-4 top-6 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border border-gold-500 bg-cream-50 md:left-1/2"
-                    aria-hidden="true"
-                  >
-                    <span className="h-2 w-2 rounded-full bg-gold-500" />
-                  </motion.span>
-
-                  <motion.div
-                    initial={{ opacity: 0, x: left ? -40 : 40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: '-15% 0px' }}
-                    transition={{ duration: 0.8, ease: EASE }}
-                    className={`ml-12 md:ml-0 md:w-[calc(50%-2.5rem)] ${
-                      left ? '' : 'md:ml-[calc(50%+2.5rem)]'
-                    }`}
-                  >
-                    <div className="rounded-[20px] border border-cream-200 bg-cream-100 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover lg:p-8">
-                      <p className="font-sans text-3xl font-semibold italic text-gold-600">
-                        {String(i + 1).padStart(2, '0')}
-                      </p>
-                      <h3 className="mt-2 font-sans text-xl font-semibold text-ink-900 lg:text-2xl">
-                        {s.title}
-                      </h3>
-                      <p className="mt-3 leading-[1.7] text-ink-600">{s.text}</p>
-                    </div>
-                  </motion.div>
-                </li>
-              )
-            })}
-          </ol>
+    <Chapter className="chronicle" id="story">
+      <div className="atlas-width">
+        <h2>{d.about.story.heading}</h2>
+        <p className="chronicle-intro">{ka
+          ? 'საქართველოში ღვინის დაყენების ტრადიცია 8 000 წელს ითვლის. ჩვენი ისტორია მცირე მარნებთან თანამშრომლობით დაიწყო. დღეს მათ გვერდით ვდგავართ ვენახის მოვლიდან ღვინის გაყიდვამდე.'
+          : 'Georgia has made wine for 8,000 years. Our own story began with small wineries. Today we work alongside them from vineyard care to distribution.'}</p>
+        <div className="chronicle-body">
+          <div className="story-frame">
+            <img key={active} src={scenes[+active]} alt="" loading="lazy" />
+            <div className="story-track" aria-hidden>
+              {timeline.map((step, i) => <span key={step.title} data-current={i <= +active} />)}
+            </div>
+          </div>
+          <Accordion.Root className="ink-details" type="single" value={active} onValueChange={setActive}>
+            {timeline.map(({ title, text }, i) =>
+              <Accordion.Item className="ink-detail" key={i} value={String(i)}>
+                <Accordion.Header>
+                  <Accordion.Trigger>
+                    <span className="index-no">0{i+1}</span>{title}<span className="story-marker" />
+                  </Accordion.Trigger>
+                </Accordion.Header>
+                <Accordion.Content>
+                  <div>
+                    <p>{text}</p>
+                    <Link to={destinations[i]} className="story-link">
+                      {i === 4 ? (ka ? 'სასწავლო პროგრამები' : 'Explore courses') : (ka ? 'კომპანიების ნახვა' : 'Explore companies')}
+                      <ArrowUpRight aria-hidden size={18} />
+                    </Link>
+                  </div>
+                </Accordion.Content>
+              </Accordion.Item>)}
+          </Accordion.Root>
         </div>
       </div>
-    </section>
+    </Chapter>
   )
 }

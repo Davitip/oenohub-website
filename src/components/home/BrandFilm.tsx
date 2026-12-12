@@ -1,87 +1,28 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { Play, X } from 'lucide-react'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { useLang } from '@/i18n/LanguageContext'
 
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
-
-/** Mounts the video only when the section approaches the viewport,
- *  so the 1.2 MB film never blocks the initial page load. */
-function LazyVideo({ ariaLabel }: { ariaLabel: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: '400px 0px', once: true })
-
-  return (
-    <div ref={ref} className="aspect-video w-full bg-burgundy-950">
-      {inView && (
-        <video
-          className="block h-auto w-full"
-          src="/brand-film.mp4"
-          poster="/brand-film-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-label={ariaLabel}
-        />
-      )}
-    </div>
-  )
-}
-
 export default function BrandFilm() {
-  const { d } = useLang()
+  const { d: { home: { film } }, lang } = useLang()
 
   return (
-    <section className="relative overflow-hidden bg-white py-[72px] lg:py-[120px]">
-
-      <div className="relative mx-auto max-w-[1200px] px-6">
-        <div className="mx-auto max-w-[720px] text-center">
-          <motion.span
-            className="text-xs font-medium uppercase tracking-[0.28em] text-gold-600"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-25% 0px' }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            {d.home.film.eyebrow}
-          </motion.span>
-
-          <motion.h2
-            className="mt-5 font-sans text-3xl leading-[1.15] text-ink-900 md:text-[44px]"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-25% 0px' }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
-          >
-            {d.home.film.heading}
-          </motion.h2>
-
-          <motion.p
-            className="mt-5 text-base leading-[1.7] text-ink-600"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-25% 0px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-          >
-            {d.home.film.sub}
-          </motion.p>
-        </div>
-
-        <motion.div
-          className="relative mt-12 overflow-hidden rounded-2xl border border-black/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)]"
-          initial={{ opacity: 0, y: 32, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: '-15% 0px' }}
-          transition={{ duration: 1, ease: EASE }}
-        >
-          <LazyVideo ariaLabel={d.home.film.videoAria} />
-          <div
-            className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
-            aria-hidden="true"
-          />
-        </motion.div>
-      </div>
-    </section>
+    <Dialog>
+      <DialogTrigger className="group inline-flex items-center gap-2 text-[13px] sm:gap-3 sm:text-sm font-medium">
+        <span className="grid size-10 sm:size-12 place-items-center rounded-full border border-white/70 transition-colors group-hover:bg-white group-hover:text-burgundy-900">
+          <Play className="ml-0.5 size-4 fill-current" aria-hidden />
+        </span>
+        <span className="max-[389px]:sr-only">{film.watch}</span>
+      </DialogTrigger>
+      <DialogContent showCloseButton={false} className="overflow-hidden rounded-xl border-none bg-black p-0 text-white sm:max-w-[min(90vw,1100px)]">
+        <DialogTitle className="sr-only">{film.heading}</DialogTitle>
+        <DialogDescription className="sr-only">{film.sub}</DialogDescription>
+        <video controls autoPlay playsInline className="aspect-video max-h-[85dvh] w-full"
+          src="/brand-film.mp4" poster="/brand-film-poster.jpg" aria-label={film.videoAria} />
+        <DialogClose aria-label={lang === 'ka' ? 'დახურვა' : 'Close'}
+          className="absolute right-3 top-3 rounded-full bg-black/70 p-2.5 hover:bg-black">
+          <X size={20} />
+        </DialogClose>
+      </DialogContent>
+    </Dialog>
   )
 }

@@ -59,7 +59,7 @@ export default function EduCta() {
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <GlowPulse>
-            <Link to="/contact" className={btnPrimary}>
+            <Link to="/contact?stage=education" className={btnPrimary}>
               {d.education.cta.primary}
             </Link>
           </GlowPulse>

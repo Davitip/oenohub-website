@@ -1,63 +1,52 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { Moon, Sun } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router'
+import BrandFilm from '@/components/home/BrandFilm'
 import { useLang } from '@/i18n/LanguageContext'
 
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
-
 export default function AboutHero() {
-  const { d } = useLang()
-  const TITLE_WORDS = d.about.hero.title
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  // slow background parallax 0.35x
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
-
+  const { d, lang } = useLang()
+  const [dusk, setDusk] = useState(false)
+  const ka = lang === 'ka'
+  const toggle = ka ? 'საღამოს განათება' : 'Evening light'
   return (
-    <section
-      ref={ref}
-      className="bg-hero-gradient relative -mt-20 flex min-h-[60vh] items-center justify-center overflow-hidden pb-16 pt-40"
-    >
-      {/* soft parallax tint field, 0.35x */}
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          y,
-          background:
-            'radial-gradient(45% 35% at 70% 30%, rgba(201,162,39,0.10), transparent 70%), radial-gradient(40% 32% at 25% 65%, rgba(61,10,24,0.05), transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-4xl px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="text-xs font-semibold tracking-[0.22em] text-gold-600"
-        >
-          {d.about.hero.eyebrow}
-        </motion.p>
-        <h1 className="mt-6 font-sans text-[40px] font-semibold leading-[1.08] tracking-[-0.01em] text-ink-900 lg:text-6xl">
-          {TITLE_WORDS.map((w, i) => (
-            <motion.span
-              key={i}
-              className="inline-block whitespace-pre"
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15 + i * 0.08, ease: EASE }}
-            >
-              {w}{' '}
-            </motion.span>
-          ))}
-        </h1>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-          className="mx-auto mt-6 max-w-[62ch] text-lg leading-[1.7] text-ink-600"
-        >
-          {d.about.hero.sub}
-        </motion.p>
+    <section className="homestead" data-dusk={dusk}>
+      <div className="folio atlas-width">
+        <h1>{d.nav.about}</h1>
+        <div className="folio-art">
+          <img width="1351" height="1164" src="/heritage.webp" fetchPriority="high"
+            alt={ka ? 'ვენახი, მარანი და ქვევრები ქართული სახლის ეზოში' : 'A Georgian wine estate with a vineyard, cellar and clay qvevri'} />
+          <svg className="scene-lights" viewBox="0 0 1351 1164" aria-hidden>
+            <defs>
+              <radialGradient id="glow">
+                <stop stopColor="#fff3ae" stopOpacity=".96" />
+                <stop offset=".27" stopColor="#ffad36" stopOpacity=".71" />
+                <stop offset="1" stopColor="#ff9d25" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <g className="evening-windows" fill="url(#glow)">
+              {[[505,622,125],[755,692,85],[905,718,82],[877,496,90],[816,506,105],[1009,504,102],[653,85,92]].map(([x,y,r]) =>
+                <circle key={x} cx={x} cy={y} r={r} />)}
+            </g>
+            <g fill="#ffe1a1" className="evening-sky">
+              {[[126,197],[308,91],[1010,116],[1154,165],[899,38],[351,188],[189,100],[1050,47]].map(([x,y]) =>
+                <path key={x} transform={'translate(' + x + ',' + y + ')'} d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10" />)}
+            </g>
+          </svg>
+          <button type="button" className="evening-toggle" aria-label={toggle} aria-pressed={dusk}
+            title={toggle} onClick={() => setDusk(!dusk)}>
+            {dusk ? <Sun aria-hidden /> : <Moon aria-hidden />}
+          </button>
+        </div>
+        <div className="folio-copy">
+          <p>{ka
+            ? 'OenoHub.ge აერთიანებს 11 კომპანიას. მევენახეებსა და მეღვინეებს ვეხმარებით ვენახის მოვლაში, ღვინის წარმოებაში, ჩამოსხმასა და დისტრიბუციაში.'
+            : 'OenoHub.ge brings together 11 companies to help growers and winemakers care for their vineyards, produce wine, bottle it and reach their customers.'}</p>
+          <div className="house-actions">
+            <BrandFilm />
+            <Link className="text-action" to="#story">{ka ? 'ჩვენი ისტორია' : 'Our story'}</Link>
+          </div>
+        </div>
       </div>
     </section>
   )

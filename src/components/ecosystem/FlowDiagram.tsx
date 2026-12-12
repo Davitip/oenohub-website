@@ -8,7 +8,7 @@ const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
 
 const STAGE_META: { icon: LucideIcon; companies: string }[] = [
   { icon: Cpu, companies: 'Winelens · VineAI · AgroAI · Oeno' },
-  { icon: Package, companies: 'Vidrala · AggloTap · PortugalCork · Filtrox' },
+  { icon: Package, companies: 'Vidrala · AggloTap · PortugaliaCork · Filtrox' },
   { icon: Truck, companies: 'Primelogistics · GS' },
   { icon: GraduationCap, companies: 'ISG · EWA' },
 ]

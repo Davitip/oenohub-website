@@ -23,7 +23,7 @@ export const en: Dictionary = {
     navigation: 'Navigation',
     contact: 'Contact',
     city: 'Tbilisi, Georgia',
-    rights: '© 2025 OenoHub.ge — All rights reserved',
+    rights: '© 2026 OenoHub.ge — All rights reserved',
     franchises: 'Franchises: International Sommelier Guild · Edinburgh Whisky Academy',
   },
   common: {
@@ -77,11 +77,13 @@ export const en: Dictionary = {
   home: {
     hero: {
       eyebrow: 'A unified ecosystem for the wine industry',
-      h1: ['“From', 'vineyard', 'to the', 'final', 'product”'],
-      sub: 'One ecosystem. A complete technological chain — 11 companies: technology, production and packaging, logistics and education, one vision.',
-      ctaPrimary: 'Explore the Ecosystem',
-      ctaSecondary: 'Education & Franchises',
+      h1: ['From vineyard', 'to final product'],
+      sub: '11 companies bring together vineyard technology, production, logistics and education for the wine industry.',
+      ctaPrimary: 'Explore the ecosystem',
       scroll: 'Scroll down',
+      views: ['Vineyard at sunset', 'Grapes on the vine', 'Wine cellar'],
+      previous: 'Previous photo',
+      next: 'Next photo',
     },
     trust: {
       facts: [
@@ -104,7 +106,7 @@ export const en: Dictionary = {
         },
         {
           title: 'Production & Packaging',
-          companies: 'Vidrala.ge · AggloTap.ge · PortugalCork.ge · Filtrox.ge',
+          companies: 'Vidrala.ge · AggloTap.ge · PortugaliaCork.ge · Filtrox.ge',
           text: 'Glass bottles, natural and agglomerated corks, filtration systems — European quality.',
         },
         {
@@ -123,9 +125,10 @@ export const en: Dictionary = {
       eyebrow: 'Our ecosystem companies',
       headingPre: '11 companies — ',
       headingItalic: 'one standard',
-      text: 'Each company covers its own link in the ecosystem chain — together they form a complete service for the wine and agro business.',
       all: 'All companies',
-      explore: 'Explore',
+      collapse: 'Show fewer',
+      previous: 'Previous company',
+      next: 'Next company',
     },
     edu: {
       eyebrow: 'Education',
@@ -154,6 +157,7 @@ export const en: Dictionary = {
       'unified platform',
     ],
     film: {
+      watch: 'Watch film',
       eyebrow: '— The ecosystem in motion —',
       heading: 'From Vineyard to Shelf',
       sub: '12 seconds of the full journey: from harvest through technology, bottling and logistics — to the final product on the shelf.',
@@ -302,7 +306,7 @@ export const en: Dictionary = {
         description:
           'Natural cork stoppers imported from Portugal — premium quality, a sustainable and renewable material for long-term wine aging.',
         long: [
-          'PortugalCork.ge supplies Georgian cellars with natural cork stoppers imported from Portugal — a premium, sustainable and renewable material.',
+          'PortugaliaCork.ge supplies Georgian cellars with natural cork stoppers imported from Portugal — a premium, sustainable and renewable material.',
           'Natural cork is the gold standard of long-term wine aging: its micro-oxygenation gently develops aromatics and softens tannins — from Saperavi to any reserve collection.',
           'Every batch undergoes laboratory control in Portugal, while delivery runs through the ecosystem’s logistics chain — with temperature control and full documentation.',
         ],
@@ -501,26 +505,11 @@ export const en: Dictionary = {
       eyebrow: '— THE JOURNEY —',
       heading: 'Stages of the ecosystem’s formation',
       stages: [
-        {
-          title: 'The beginning — Wine Hub',
-          text: 'It all began with Wine Hub — the distribution of small and medium wineries. Then Winelens.ge and Oeno.ge laid the digital foundation of the wine industry, followed by VineAI.ge and AgroAI.ge — AI in viticulture and agriculture.',
-        },
-        {
-          title: 'The packaging stage',
-          text: 'Vidrala.ge, AggloTap.ge and PortugalCork.ge: three pillars of European packaging — glass, technical and natural cork.',
-        },
-        {
-          title: 'Filtration & quality',
-          text: 'Filtrox.ge joined the ecosystem with its standard of wine purity.',
-        },
-        {
-          title: 'Logistics & expertise',
-          text: 'Primelogistics.ge’s 200 m² warehouse and GS Consulting’s strategic team joined the chain.',
-        },
-        {
-          title: 'The education stage',
-          text: 'The International Sommelier Guild and Edinburgh Whisky Academy franchises for the Caucasus — closing the ecosystem’s full circle.',
-        },
+        { title: 'Our beginnings', text: 'Wine Hub started by distributing wines from small and medium-sized wineries. WineLens and Oeno.ge joined next, followed by VineAI and AgroAI.' },
+        { title: 'Bottles and closures', text: 'Glass from Vidrala, agglomerated corks from Agglotap and natural corks from Portugalia Cork gave winemakers more options at bottling time.' },
+        { title: 'Filtration and quality', text: 'Our partnership with Swiss manufacturer FILTROX added filtration systems for wine and other beverages.' },
+        { title: 'Logistics and consulting', text: 'Prime Logistics brought 200 m² of warehouse space to the network. GS Consulting joined to help businesses plan distribution and manage growth.' },
+        { title: 'International education', text: 'We became the official franchise holder for the International Sommelier Guild and Edinburgh Whisky Academy in the Caucasus. We now offer both programs in Tbilisi.' },
       ],
     },
     atmosphere: {
@@ -553,14 +542,15 @@ export const en: Dictionary = {
       topics: [
         'General question',
         'Technology & AI (Winelens · VineAI · AgroAI · Oeno)',
-        'Production & packaging (Vidrala · AggloTap · PortugalCork · Filtrox)',
+        'Production & packaging (Vidrala · AggloTap · PortugaliaCork · Filtrox)',
         'Logistics & consulting (Primelogistics · GS Consulting)',
         'Education (Sommelier Guild · Whisky Academy)',
         'Partnership',
       ],
       message: 'Message',
       messagePh: 'Tell us briefly what you’re interested in…',
-      submit: 'Send',
+      submit: 'Open email app',
+      mailHint: 'Review and send your draft in your email app. You can also write directly to info@oenohub.ge.',
       errName: 'Please enter your full name',
       errEmail: 'Please enter your email',
       errEmailFormat: 'The email format is incorrect',
@@ -595,7 +585,7 @@ export const en: Dictionary = {
         },
         {
           q: 'How do I order packaging (bottles, corks)?',
-          a: 'Choose the relevant company (Vidrala.ge, AggloTap.ge, PortugalCork.ge) and go to its website, or write to us here — we’ll route you to the right team.',
+          a: 'Choose the relevant company (Vidrala.ge, AggloTap.ge, PortugaliaCork.ge) and go to its website, or write to us here — we’ll route you to the right team.',
         },
         {
           q: 'Where are the sommelier and whisky courses held?',

@@ -70,7 +70,7 @@ export default function EcosystemChain() {
       const mm = gsap.matchMedia()
 
       // Desktop: pinned scroll-story, scrub-bound
-      mm.add('(min-width: 1024px)', () => {
+      mm.add('(min-width: 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)', () => {
         const blocks = gsap.utils.toArray<HTMLElement>('.chain-block')
         const dots = gsap.utils.toArray<HTMLElement>('.chain-dot')
         const glows = gsap.utils.toArray<SVGCircleElement>('.chain-node-glow')
@@ -185,7 +185,7 @@ export default function EcosystemChain() {
       })
 
       // Mobile: vertical stack, reveal per stage
-      mm.add('(max-width: 1023px)', () => {
+      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.utils.toArray<HTMLElement>('.chain-mobile-card').forEach((card) => {
           gsap.fromTo(
             card,
@@ -214,7 +214,7 @@ export default function EcosystemChain() {
     >
 
       {/* ===== Desktop pinned version ===== */}
-      <div ref={pinRef} className="relative hidden min-h-[100dvh] items-center pb-16 pt-28 lg:flex">
+      <div ref={pinRef} className="relative hidden min-h-[100dvh] items-center pb-10 pt-24 lg:flex">
         <div className="mx-auto grid w-full max-w-[1280px] grid-cols-[auto_1fr_1fr] items-center gap-16 px-12">
           {/* progress dots */}
           <div className="flex flex-col items-center gap-5" aria-hidden="true">
@@ -232,10 +232,10 @@ export default function EcosystemChain() {
               <span className="inline-block h-px w-8 bg-gold-500" />
               {d.home.chain.eyebrow}
             </p>
-            <h2 className="mb-8 font-sans text-4xl font-semibold text-ink-900">
+            <h2 className="mb-8 font-serif text-4xl font-medium text-ink-900">
               {d.home.chain.heading}
             </h2>
-            <svg viewBox="0 0 600 600" className="w-full max-w-[520px]" role="img" aria-label={d.home.chain.diagramAria}>
+            <svg viewBox="0 0 600 600" className="mx-auto w-full max-w-[min(52svh,520px)]" role="img" aria-label={d.home.chain.diagramAria}>
               <defs>
                 {/* gradient glow instead of an SVG blur filter — blur filters are
                     repainted every frame during scroll-scrubbing and cause jank */}
@@ -300,7 +300,7 @@ export default function EcosystemChain() {
                 <span className="font-sans text-6xl font-semibold text-gold-600/30">
                   0{i + 1}
                 </span>
-                <h3 className="mt-4 font-sans text-3xl font-semibold text-gold-600">{s.title}</h3>
+                <h3 className="mt-4 font-serif text-3xl font-medium text-gold-600">{s.title}</h3>
                 <p className="mt-2 text-sm font-medium tracking-wide text-ink-600">{s.companies}</p>
                 <p className="mt-5 max-w-[46ch] text-base leading-[1.7] text-ink-600">{s.text}</p>
               </div>
@@ -315,7 +315,7 @@ export default function EcosystemChain() {
           <span className="inline-block h-px w-8 bg-gold-500" />
           {d.home.chain.eyebrow}
         </p>
-        <h2 className="mb-10 font-sans text-3xl font-semibold text-ink-900">
+        <h2 className="mb-10 font-serif text-3xl font-medium text-ink-900">
           {d.home.chain.heading}
         </h2>
         <div className="flex flex-col gap-6">
@@ -324,11 +324,11 @@ export default function EcosystemChain() {
               key={s.title}
               className="chain-mobile-card rounded-[20px] border border-black/10 bg-white shadow-sm p-6"
             >
-              <div className="flex items-baseline gap-4">
-                <span className="font-sans text-4xl font-semibold text-gold-600/40">
+              <div className="flex flex-wrap items-baseline gap-3">
+                <span className="font-serif text-4xl font-medium text-gold-600/40">
                   0{i + 1}
                 </span>
-                <h3 className="font-sans text-2xl font-semibold text-gold-600">{s.title}</h3>
+                <h3 className="font-serif text-xl font-medium text-gold-600">{s.title}</h3>
               </div>
               <p className="mt-2 text-xs font-medium tracking-wide text-ink-600">{s.companies}</p>
               <p className="mt-3 text-sm leading-[1.7] text-ink-600">{s.text}</p>

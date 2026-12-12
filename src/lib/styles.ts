@@ -3,7 +3,7 @@
  *  Instant press feedback via active:scale-[0.97]. */
 
 export const btnPrimary =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-burgundy-900 px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-burgundy-700 active:scale-[0.97]'
+  'inline-flex items-center justify-center gap-2 rounded-full bg-[var(--forest)] px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#365227] active:scale-[0.97]'
 
 export const btnSecondaryDark =
   'inline-flex items-center justify-center gap-2 rounded-full bg-black/[0.05] px-8 py-3.5 text-sm font-semibold text-ink-900 transition-all duration-200 hover:bg-black/[0.09] active:scale-[0.97]'

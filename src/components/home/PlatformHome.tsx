@@ -1,3 +1,5 @@
+import { companyMarks } from '@/lib/companyMarks'
+import { makers } from '@/lib/partners'
 import { useMemo, useState } from 'react'
 import { Link } from '@/components/LocalizedLink'
 import {
@@ -25,17 +27,17 @@ type Partner = {
 }
 
 const partners: Partner[] = [
-  { name: 'Wine Hub', descriptor: 'Wine & spirits distribution', href: 'https://www.facebook.com/winehub.ge', logo: '/logo-winehub.svg' },
-  { name: 'Winelens', descriptor: 'Wine media & marketplace', href: 'https://winelens.ge', logo: '/logo-winelens.svg' },
-  { name: 'VineAI', descriptor: 'Vineyard intelligence', href: 'https://vineai.ge', logo: '/logo-vineai.svg' },
-  { name: 'AgroAI', descriptor: 'Agriculture intelligence', href: 'https://agroai.ge', logo: '/logo-agroai.svg' },
-  { name: 'Oeno', descriptor: 'Enology & beverage technology', href: 'https://oeno.ge', logo: '/logo-oeno.svg' },
-  { name: 'FILTROX', descriptor: 'Process filtration', href: 'https://filtrox.ge', logo: '/logo-filtrox.svg' },
-  { name: 'Vidrala', descriptor: 'Glass packaging', href: 'https://vidrala.ge', logo: '/logo-vidrala.svg' },
-  { name: 'Portugalia Cork', descriptor: 'Natural closures', href: 'https://portugaliacork.ge', logo: '/logo-portugaliacork.svg' },
-  { name: 'Agglotap', descriptor: 'Closure systems', href: 'https://agglotap.ge', logo: '/logo-agglotap.svg' },
-  { name: 'Prime Logistics', descriptor: 'Logistics & fulfillment', href: 'https://primelogistics.ge', logo: '/logo-primelogistics.svg' },
-  { name: 'GS Consulting', descriptor: 'Strategy & project coordination', logo: '/logo-gs.svg' },
+  { name: 'Wine Hub', descriptor: 'Wine & spirits distribution', href: 'https://www.facebook.com/winehub.ge', logo: companyMarks.winehub },
+  { name: 'WineLens', descriptor: 'Wine media & marketplace', href: 'https://winelens.ge', logo: companyMarks.winelens },
+  { name: 'VineAI', descriptor: 'Vineyard intelligence', href: 'https://vineai.ge', logo: companyMarks.vineai },
+  { name: 'AgroAI', descriptor: 'Agriculture intelligence', href: 'https://agroai.ge', logo: companyMarks.agroai },
+  { name: 'Oeno', descriptor: 'Enology & beverage technology', href: 'https://oeno.ge', logo: companyMarks.oeno },
+  { name: 'FILTROX', descriptor: 'Process filtration', href: makers.filtrox.href, logo: makers.filtrox.logo },
+  { name: 'Vidrala', descriptor: 'Glass packaging', href: makers.vidrala.href, logo: makers.vidrala.logo },
+  { name: 'Portugalia Cork', descriptor: 'Natural closures', href: makers.portugaliacork.href, logo: makers.portugaliacork.logo },
+  { name: 'Agglotap', descriptor: 'Closure systems', href: makers.agglotap.href, logo: makers.agglotap.logo },
+  { name: 'Prime Logistics', descriptor: 'Logistics & fulfillment', href: 'https://primelogistics.ge', logo: companyMarks.primelogistics },
+  { name: 'GS Consulting', descriptor: 'Strategy & project coordination', logo: companyMarks.gs },
 ]
 
 export default function PlatformHome() {

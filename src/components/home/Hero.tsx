@@ -1,174 +1,142 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { Component, lazy, Suspense, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { useInView } from 'framer-motion'
+import * as Dialog from '@radix-ui/react-dialog'
+import { ArrowRight, ArrowUpRight, Circle, Pause, Play, RotateCcw, X } from 'lucide-react'
 import { Link } from '@/components/LocalizedLink'
-import { scrollToId } from '@/hooks/use-lenis'
+import CompanyList from '@/components/ecosystem/CompanyList'
+import WineryScene from '@/components/home/WineryScene'
 import { useLang } from '@/i18n/LanguageContext'
-import { btnPrimary, btnSecondaryDark } from '@/lib/styles'
+import { brandNames, companiesFor, stages, stageLabels } from '@/lib/stages'
 
-const WineMist = lazy(() => import('./WineMist'))
-
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
-
-/** Hide the WebGL canvas silently if WebGL is unavailable (CSS blobs remain). */
-class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false }
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-  render() {
-    return this.state.failed ? null : this.props.children
-  }
-}
-
-function WordReveal({ words, delay }: { words: { text: string; gold?: boolean }[]; delay: number }) {
-  return (
-    <>
-      {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-          <motion.span
-            className={`inline-block ${w.gold ? 'text-gold-600' : ''}`}
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: delay + i * 0.09, duration: 0.9, ease: EASE }}
-          >
-            {w.text}
-            {i < words.length - 1 ? ' ' : ''}
-          </motion.span>
-        </span>
-      ))}
-    </>
-  )
-}
+type Tour = { index: number; mode: 'playing' | 'paused' | 'finished'; trace: boolean }
+const start: Tour = { index: 0, mode: 'playing', trace: false }
 
 export default function Hero() {
-  const { d } = useLang()
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  // background 0.35x, content 0.85x parallax
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '15%'])
+  const { lang } = useLang()
+  const copy = stageLabels[lang]
+  const [tour, setTour] = useState(start)
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement | null>(null)
+  const map = useRef<HTMLDivElement>(null)
+  const inView = useInView(map, { amount: .4 })
+  const [visible, setVisible] = useState(!document.hidden)
+  const { index: active, mode } = tour
+  const current = stages[active]
+  const companies = companiesFor(current)
+  const Icon = mode === 'playing' ? Pause : mode === 'finished' ? RotateCcw : Play
+  const action = copy.tour[mode]
 
-  const h1Words = d.home.hero.h1.map((text, i) => ({
-    text,
-    gold: i === d.home.hero.h1.length - 1,
-  }))
+  useEffect(() => {
+    const onVisibility = () => setVisible(!document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  // The progress stroke is the clock. Pausing it also preserves the elapsed time.
+  function next() {
+    setTour(t => {
+      if (t.mode !== 'playing') return t
+      if (t.index === stages.length - 1) return { ...t, mode: 'finished' }
+      return { ...t, index: t.index + 1, trace: true }
+    })
+  }
+
+  function toggleTour() {
+    setTour(t => t.mode === 'finished' ? start : { ...t, mode: t.mode === 'paused' ? 'playing' : 'paused' })
+  }
+
+  function stageProps(index: number) {
+    const preview = () => {
+      if (index === active) return
+      setTour({ index, mode: mode === 'finished' ? 'paused' : mode, trace: false })
+    }
+    return {
+      'aria-label': stages[index].title[lang],
+      'aria-haspopup': 'dialog' as const,
+      'aria-expanded': index === active && open,
+      'data-selected': active === index,
+      onPointerEnter: (event: PointerEvent) => {
+        if (event.pointerType === 'mouse') preview()
+      },
+      onFocus: preview,
+      onClick: (event: MouseEvent<HTMLButtonElement>) => {
+        trigger.current = event.currentTarget
+        setTour({ index, mode: mode === 'finished' && index === active ? 'finished' : 'paused', trace: false })
+        setOpen(true)
+      },
+    }
+  }
 
   return (
-    <section
-      ref={ref}
-      className="bg-hero-gradient relative -mt-20 flex min-h-[100dvh] items-center justify-center overflow-hidden"
-    >
-      {/* soft parallax tint field, 0.35x */}
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          y: bgY,
-          background:
-            'radial-gradient(42% 32% at 28% 38%, rgba(201,162,39,0.12), transparent 70%), radial-gradient(38% 30% at 74% 62%, rgba(61,10,24,0.07), transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-
-      {/* 3D wine mist particles (multiply so the gold mist reads on the light field) */}
-      <WebGLBoundary>
-        <Suspense fallback={null}>
-          <div className="absolute inset-0 mix-blend-multiply opacity-70" aria-hidden="true">
-            <WineMist />
+    <section className="atlas" aria-labelledby="atlas-heading"
+      data-tour={mode} data-running={mode === 'playing' && visible && inView && !open}>
+      <div className="atlas-width">
+        <div className="atlas-scene">
+          <h1 id="atlas-heading">{lang === 'ka' ? <>რას<br /> გეგმავთ?</> : <>What are<br /> you planning?</>}</h1>
+          <div className="winery-map" ref={map}>
+            <img src="/winery.webp" alt={copy.map} width="1351" height="1164" fetchPriority="high" />
+            <WineryScene key={current.id} index={active} trace={tour.trace} />
+            <button type="button" className="tour-control" onClick={toggleTour} aria-label={action} title={action}>
+              <svg aria-hidden="true" className="tour-ring" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="21" />
+                <circle key={current.id} className="tour-clock" cx="24" cy="24" r="21" pathLength="1" onAnimationEnd={next} />
+              </svg>
+              <Icon aria-hidden="true" size={17} strokeWidth={2.3} fill={mode === 'finished' ? 'none' : 'currentColor'} />
+            </button>
+            {stages.map(({ id, x, y }, i) => (
+              <button type="button" className="map-pin" key={id} {...stageProps(i)}
+                style={{ left: x + '%', top: y + '%' }}>
+                {i + 1}
+              </button>
+            ))}
           </div>
-        </Suspense>
-      </WebGLBoundary>
-
-
-      {/* content, parallax 0.85x */}
-      <motion.div
-        className="relative z-10 mx-auto max-w-[900px] px-6 pb-28 pt-40 text-center"
-        style={{ y: contentY }}
-      >
-        {/* eyebrow with animated gold lines */}
-        <div className="mb-8 flex items-center justify-center gap-4">
-          <motion.span
-            className="h-px w-10 origin-right bg-gold-500"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: EASE }}
-          />
-          <motion.span
-            className="text-xs font-semibold tracking-[0.06em] text-gold-600"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          >
-            {d.home.hero.eyebrow}
-          </motion.span>
-          <motion.span
-            className="h-px w-10 origin-left bg-gold-500"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: EASE }}
-          />
+          <div className="stage-index" role="group" aria-label={copy.more}>
+            {stages.map(({ id, title }, i) => (
+              <button key={id} type="button" {...stageProps(i)}>
+                <Circle className="selection-dot" aria-hidden fill="currentColor" />
+                <span className="stage-index-no" aria-hidden>0{i + 1}</span>
+                <span>{title[lang]}</span>
+                <ArrowUpRight className="stage-arrow" aria-hidden />
+              </button>
+            ))}
+          </div>
         </div>
-
-        <h1 className="font-sans text-[40px] font-semibold leading-[1.08] tracking-[-0.01em] text-ink-900 md:text-6xl lg:text-[72px]">
-          <WordReveal words={h1Words} delay={0.45} />
-        </h1>
-
-        <motion.p
-          className="mx-auto mt-8 max-w-[62ch] text-base leading-[1.7] text-ink-600 md:text-lg"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.7, ease: EASE }}
-        >
-          {d.home.hero.sub}
-        </motion.p>
-
-        <motion.div
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          initial="hidden"
-          animate="show"
-          variants={{
-            hidden: {},
-            show: { transition: { staggerChildren: 0.12, delayChildren: 1.1 } },
-          }}
-        >
-          <motion.button
-            type="button"
-            onClick={() => scrollToId('chain')}
-            className={btnPrimary}
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-            }}
-          >
-            {d.home.hero.ctaPrimary}
-          </motion.button>
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 24 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-            }}
-          >
-            <Link to="/education" className={btnSecondaryDark}>
-              {d.home.hero.ctaSecondary}
-            </Link>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-
-      {/* scroll indicator */}
-      <motion.button
-        type="button"
-        onClick={() => scrollToId('chain')}
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.8 }}
-        aria-label={d.home.hero.scroll}
-      >
-        <span className="text-[11px] font-medium tracking-[0.2em] text-gold-600/80">
-          {d.home.hero.scroll}
-        </span>
-        <span className="animate-scroll-bounce block h-10 w-px bg-gradient-to-b from-gold-500 to-transparent" />
-      </motion.button>
+        <div className="atlas-shelf">
+          <div className="shelf-links" key={current.id} aria-label={current.title[lang]} role="group">
+            <span className="shelf-label">{current.title[lang]}</span>
+            {companies.map(({ logo, id, url }) => (
+              <a key={id} href={url} target="_blank" rel="noreferrer">
+                {active === 0 && <img alt="" src={logo} />}
+                {brandNames[id]}
+              </a>
+            ))}
+          </div>
+          <Link to="/ecosystem" className="shelf-all" aria-label={copy.all}>
+            <span>{copy.all}</span> <ArrowRight aria-hidden />
+          </Link>
+        </div>
+      </div>
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="stage-shade" />
+          <Dialog.Content className="stage-detail" onCloseAutoFocus={event => {
+            event.preventDefault()
+            trigger.current?.focus({ preventScroll: true })
+          }}>
+            <div className="stage-meta">
+              <span>0{active + 1} / 04</span>
+              <Dialog.Close aria-label={copy.close}><X /></Dialog.Close>
+            </div>
+            <Dialog.Title>{current.title[lang]}</Dialog.Title>
+            <Dialog.Description>{copy.active}</Dialog.Description>
+            <CompanyList companies={companies} />
+            <div className="stage-actions">
+              <Link to={'/contact?stage=' + current.id} className="atlas-cta">{copy.ask} <ArrowUpRight /></Link>
+              <Link to="/ecosystem" className="shelf-all">{copy.all} <ArrowRight /></Link>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   )
 }

@@ -24,7 +24,7 @@ export default function AudienceGrid() {
             {d.education.audience.eyebrow}
           </motion.p>
           <motion.h2
-            className="mt-4 font-sans text-3xl font-semibold leading-[1.15] text-ink-900 lg:text-[44px]"
+            className="mt-4 font-serif text-3xl font-medium leading-[1.15] text-ink-900 lg:text-[44px]"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-15% 0px' }}
@@ -43,7 +43,7 @@ export default function AudienceGrid() {
         </div>
 
         {/* cards */}
-        <div className="mt-14 grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6">
           {AUDIENCES.map((a, i) => (
             <motion.div
               key={a.title}

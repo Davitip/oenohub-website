@@ -1,81 +1,57 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { useInView } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
+import { Link } from '@/components/LocalizedLink'
+import BrandFilm from '@/components/home/BrandFilm'
 import { useLang } from '@/i18n/LanguageContext'
-
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
-
-type EuBrand = { name: string; logo: string; href: string; countryKa: string; countryEn: string }
-
-const EU_BRANDS: EuBrand[] = [
-  { name: 'Vidrala', logo: '/logo-vidrala.svg', href: 'https://vidrala.ge', countryKa: 'ესპანეთი', countryEn: 'Spain' },
-  { name: 'FILTROX', logo: '/logo-filtrox.svg', href: 'https://filtrox.ge', countryKa: 'შვეიცარია', countryEn: 'Switzerland' },
-  { name: 'Portugalia Cork', logo: '/logo-portugaliacork.svg', href: 'https://portugaliacork.ge', countryKa: 'პორტუგალია', countryEn: 'Portugal' },
-  { name: 'Agglotap', logo: '/logo-agglotap.svg', href: 'https://agglotap.ge', countryKa: 'ესპანეთი', countryEn: 'Spain' },
-]
+import { makers, institutes } from '@/lib/partners'
+import { stageLabels } from '@/lib/stages'
 
 export default function PartnerBrands() {
-  const { d, lang } = useLang()
-
+  const { lang } = useLang()
+  const copy = stageLabels[lang]
+  const row = useRef<HTMLDivElement>(null)
+  const academy = useRef<HTMLDivElement>(null)
+  const showMakers = useInView(row, { once: true, amount: .12 })
+  const showAcademy = useInView(academy, { once: true, amount: .12 })
   return (
-    <section className="relative bg-cream-100 py-[72px] lg:py-[110px]">
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="mx-auto max-w-[720px] text-center">
-          <motion.span
-            className="text-xs font-medium uppercase tracking-[0.28em] text-gold-600"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-25% 0px' }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            {d.home.partners.eyebrow}
-          </motion.span>
-
-          <motion.h2
-            className="mt-5 font-sans text-3xl leading-[1.15] text-ink-900 md:text-[44px]"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-25% 0px' }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
-          >
-            {d.home.partners.heading}
-          </motion.h2>
-
-          <motion.p
-            className="mt-5 text-sm leading-7 text-ink-600 md:text-base"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-25% 0px' }}
-            transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-          >
-            {d.home.partners.sub}
-          </motion.p>
+    <section id="partners" className="atlas-partners" aria-labelledby="partner-title">
+      <div className="atlas-width">
+        <h2 id="partner-title">{copy.partners}</h2>
+        <h3>{copy.product}</h3>
+        <div className="maker-row" ref={row} data-arrived={showMakers}>
+          {(Object.keys(makers) as (keyof typeof makers)[]).map(id => {
+            const brand = makers[id]
+            return (
+              <a key={id} href={brand.href} target="_blank" rel="noreferrer">
+                <ArrowUpRight className="maker-arrow" aria-hidden />
+                <img src={brand.logo} alt={brand.name} loading="lazy" />
+                <strong>{copy.services[id]}</strong>
+                <span>{brand.country[lang]}</span>
+              </a>
+            )
+          })}
         </div>
-
-        <motion.div
-          className="mx-auto mt-14 grid max-w-[1000px] grid-cols-2 lg:grid-cols-4"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-15% 0px' }}
-          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-        >
-          {EU_BRANDS.map((b) => (
-            <a
-              key={b.name}
-              href={b.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group -ml-px -mt-px flex min-h-36 flex-col items-center justify-center border border-black/10 bg-cream-100 p-6 transition hover:bg-white"
-            >
-              <img
-                src={b.logo}
-                alt={b.name}
-                className="h-10 w-auto max-w-[80%] object-contain transition group-hover:scale-105"
-              />
-              <span className="mt-4 block text-center text-[9px] uppercase tracking-[0.16em] text-ink-400">
-                {b.name} · {lang === 'ka' ? b.countryKa : b.countryEn}
-              </span>
-            </a>
-          ))}
-        </motion.div>
+      </div>
+      <div id="academies" className="academy-band" ref={academy} data-arrived={showAcademy}>
+        <div className="atlas-film">
+          <img src="/cellar.webp" loading="lazy" alt="" />
+          <BrandFilm />
+        </div>
+        <div className="academy-body">
+          <h3>{copy.education}</h3>
+          <div>
+            <Link to="/education#isg">
+              <img src={institutes.isg.logo} alt="" loading="lazy" />
+              <strong>{institutes.isg.name}</strong>
+              <ArrowUpRight aria-hidden />
+            </Link>
+            <Link to="/education#ewa">
+              <img src={institutes.ewa.logo} alt={institutes.ewa.name} loading="lazy" />
+              <ArrowUpRight aria-hidden />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   )

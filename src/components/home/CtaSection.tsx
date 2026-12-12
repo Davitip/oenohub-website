@@ -1,53 +1,22 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { useInView } from 'framer-motion'
 import { Link } from '@/components/LocalizedLink'
-import { btnPrimary, btnSecondaryDark } from '@/lib/styles'
 import { useLang } from '@/i18n/LanguageContext'
 
-const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
-
 export default function CtaSection() {
-  const { d } = useLang()
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  // slow vine-branch rotation on scroll
-  const rotate = useTransform(scrollYProgress, [0, 1], [-12, 14])
+  const { lang } = useLang()
+  const section = useRef<HTMLElement>(null)
+  const visible = useInView(section, { once: true, amount: .35 })
 
   return (
-    <section
-      ref={ref}
-      className="bg-hero-gradient-reversed relative overflow-hidden py-[72px] lg:py-[120px]"
-    >
-      <motion.img
-        src="/vine-branch.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 w-[380px] opacity-[0.15]"
-        style={{ rotate }}
-      />
-
-      <motion.div
-        className="relative mx-auto max-w-3xl px-6 text-center"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-20% 0px' }}
-        transition={{ duration: 0.8, ease: EASE }}
-      >
-        <h2 className="font-sans text-3xl font-semibold text-ink-900 lg:text-[44px] lg:leading-[1.15]">
-          {d.home.cta.headingPre}<span className="text-gold-600">{d.home.cta.headingItalic}</span>
-        </h2>
-        <p className="mx-auto mt-5 max-w-[56ch] leading-[1.7] text-ink-600">
-          {d.home.cta.text}
-        </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link to="/contact" className={btnPrimary}>
-            {d.home.cta.primary}
-          </Link>
-          <Link to="/ecosystem" className={btnSecondaryDark}>
-            {d.home.cta.secondary}
-          </Link>
-        </div>
-      </motion.div>
+    <section ref={section} data-arrived={visible} className="landing-contact atlas-width">
+      <h2>{lang === 'ka' ? 'დაგეხმარებით კომპანიის შერჩევაში' : 'We’ll help you choose the right company'}</h2>
+      <svg aria-hidden="true" viewBox="0 0 350 80" fill="none">
+        <path d="M3 56C92 59 132 4 171 24C201 40 155 68 157 33C160 -3 226 15 230 39C234 65 202 58 215 33C229 7 301 67 347 44"
+          stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" pathLength="1" />
+        <path fill="currentColor" d="M86 41Q70 16 39 22Q57 46 86 41 M102 35Q91 67 55 67Q74 40 102 35 M287 46Q304 17 332 21Q317 45 287 46" />
+      </svg>
+      <Link to="/contact" className="atlas-cta">{lang === 'ka' ? 'დაგვიკავშირდი' : 'Get in touch'}</Link>
     </section>
   )
 }

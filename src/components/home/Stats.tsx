@@ -10,7 +10,7 @@ export default function Stats() {
   const { d } = useLang()
   const STATS = VALUES.map((value, i) => ({ value, label: d.home.stats[i] }))
   return (
-    <section className="bg-cream-100 py-[72px] lg:py-24">
+    <section className="bg-white py-10 lg:py-16">
       <motion.div
         className="mx-auto grid max-w-[1280px] grid-cols-2 px-6 lg:grid-cols-4 lg:px-12"
         initial="hidden"
@@ -34,7 +34,7 @@ export default function Stats() {
                 aria-hidden="true"
               />
             )}
-            <span className="font-sans text-6xl font-semibold leading-none text-burgundy-800">
+            <span className="font-serif text-5xl font-medium leading-none text-burgundy-800">
               <Counter value={s.value} duration={1.6} />
             </span>
             <span className="text-sm text-ink-600">{s.label}</span>

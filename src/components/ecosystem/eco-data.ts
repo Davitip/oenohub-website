@@ -1,3 +1,5 @@
+import { companyMarks } from '@/lib/companyMarks'
+import { makers } from '@/lib/partners'
 export type EcoCategoryId = 'tech' | 'distribution' | 'packaging' | 'logistics'
 export type FilterKey = 'all' | EcoCategoryId
 
@@ -78,15 +80,15 @@ export const ECO_COMPANIES: EcoCompany[] = [
   {
     id: 'winehub',
     name: 'Wine Hub',
-    logo: '/logo-winehub.svg',
+    logo: companyMarks.winehub,
     url: 'https://www.facebook.com/winehub.ge',
     linkLabel: 'facebook.com/winehub.ge',
     category: 'distribution',
   },
   {
     id: 'winelens',
-    name: 'Winelens.ge',
-    logo: '/logo-winelens.svg',
+    name: 'WineLens.ge',
+    logo: companyMarks.winelens,
     url: 'https://winelens.ge',
     linkLabel: 'winelens.ge',
     category: 'tech',
@@ -94,7 +96,7 @@ export const ECO_COMPANIES: EcoCompany[] = [
   {
     id: 'vineai',
     name: 'VineAI.ge',
-    logo: '/logo-vineai.svg',
+    logo: companyMarks.vineai,
     url: 'https://vineai.ge',
     linkLabel: 'vineai.ge',
     category: 'tech',
@@ -102,7 +104,7 @@ export const ECO_COMPANIES: EcoCompany[] = [
   {
     id: 'agroai',
     name: 'AgroAI.ge',
-    logo: '/logo-agroai.svg',
+    logo: companyMarks.agroai,
     url: 'https://agroai.ge',
     linkLabel: 'agroai.ge',
     category: 'tech',
@@ -110,7 +112,7 @@ export const ECO_COMPANIES: EcoCompany[] = [
   {
     id: 'oeno',
     name: 'Oeno.ge',
-    logo: '/logo-oeno.svg',
+    logo: companyMarks.oeno,
     url: 'https://oeno.ge',
     linkLabel: 'oeno.ge',
     category: 'tech',
@@ -118,39 +120,39 @@ export const ECO_COMPANIES: EcoCompany[] = [
   {
     id: 'vidrala',
     name: 'Vidrala.ge',
-    logo: '/logo-vidrala.svg',
-    url: 'https://vidrala.ge',
+    logo: makers.vidrala.logo,
+    url: makers.vidrala.href,
     linkLabel: 'vidrala.ge',
     category: 'packaging',
   },
   {
     id: 'agglotap',
     name: 'AggloTap.ge',
-    logo: '/logo-agglotap.svg',
-    url: 'https://agglotap.ge',
+    logo: makers.agglotap.logo,
+    url: makers.agglotap.href,
     linkLabel: 'agglotap.ge',
     category: 'packaging',
   },
   {
     id: 'portugaliacork',
-    name: 'PortugalCork.ge',
-    logo: '/logo-portugaliacork.svg',
-    url: 'https://portugaliacork.ge',
+    name: 'PortugaliaCork.ge',
+    logo: makers.portugaliacork.logo,
+    url: makers.portugaliacork.href,
     linkLabel: 'portugaliacork.ge',
     category: 'packaging',
   },
   {
     id: 'filtrox',
     name: 'Filtrox.ge',
-    logo: '/logo-filtrox.svg',
-    url: 'https://filtrox.ge',
+    logo: makers.filtrox.logo,
+    url: makers.filtrox.href,
     linkLabel: 'filtrox.ge',
     category: 'packaging',
   },
   {
     id: 'primelogistics',
-    name: 'Primelogistics.ge',
-    logo: '/logo-primelogistics.svg',
+    name: 'Prime Logistics',
+    logo: companyMarks.primelogistics,
     url: 'https://primelogistics.ge',
     linkLabel: 'primelogistics.ge',
     category: 'logistics',
@@ -158,7 +160,7 @@ export const ECO_COMPANIES: EcoCompany[] = [
   {
     id: 'gs',
     name: 'GS Consulting',
-    logo: '/logo-gs.svg',
+    logo: companyMarks.gs,
     url: 'https://gsconsulting.ge',
     linkLabel: 'gsconsulting.ge',
     category: 'logistics',

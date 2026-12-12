@@ -1,14 +1,9 @@
+import BrandLogo from '@/components/BrandLogo'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/components/LocalizedLink'
 import { useLang } from '@/i18n/LanguageContext'
 import { COMPANIES } from '@/lib/companies'
-
-const SOCIALS = [
-  { icon: Facebook, label: 'Facebook', href: 'https://facebook.com' },
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
-]
 
 const container = {
   hidden: {},
@@ -29,35 +24,21 @@ export default function Footer() {
     { to: '/contact', label: d.nav.contact },
   ]
   return (
-    <footer className="relative border-t border-black/10 bg-cream-100 text-ink-900">
+    <footer className="relative border-t border-black/10 bg-[var(--paper)] text-[var(--forest)]">
       
       <motion.div
         variants={container}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-80px' }}
-        className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-12 lg:py-20"
+        className="mx-auto grid max-w-[1280px] grid-cols-1 gap-7 px-6 py-10 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-4 lg:px-12 lg:py-20"
       >
         {/* brand */}
         <motion.div variants={item} className="flex flex-col gap-5">
-          <img src="/logo-dark.svg" alt="OenoHub.ge" className="h-8 w-auto self-start" />
+          <BrandLogo footer />
           <p className="max-w-xs text-sm leading-relaxed text-ink-600">
             {d.footer.tagline}
           </p>
-          <div className="flex gap-3">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-ink-600 transition-all duration-200 hover:border-burgundy-900 hover:bg-burgundy-900 hover:text-white active:scale-95"
-              >
-                <s.icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </motion.div>
 
         {/* ecosystem companies */}
@@ -65,17 +46,17 @@ export default function Footer() {
           <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-ink-400">
             {d.footer.ecosystem}
           </h3>
-          <ul className="grid grid-cols-1 gap-2.5 text-sm">
+          <ul className="grid grid-cols-2 gap-x-2 gap-y-3 text-sm sm:grid-cols-1 sm:gap-y-2.5">
             {COMPANIES.map((c) => (
               <li key={c.name}>
                 <a
                   href={c.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-1 text-ink-600 transition-colors hover:text-burgundy-700"
+                  className="group inline-flex items-center gap-1 text-ink-600 max-[359px]:text-[13px] transition-colors hover:text-burgundy-700"
                 >
                   {c.name}
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                  <ArrowUpRight className="hidden h-3 w-3 opacity-0 sm:block transition-opacity group-hover:opacity-100" />
                 </a>
               </li>
             ))}
@@ -87,7 +68,7 @@ export default function Footer() {
           <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-ink-400">
             {d.footer.navigation}
           </h3>
-          <ul className="flex flex-col gap-2.5 text-sm">
+          <ul className="grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-1">
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="text-ink-600 transition-colors hover:text-burgundy-700">

@@ -1,3 +1,4 @@
+import { institutes } from '@/lib/partners'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/components/LocalizedLink'
@@ -6,10 +7,7 @@ import { COMPANIES } from '@/lib/companies'
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
 
-const EDUCATION_ENTRIES = [
-  { name: 'International Sommelier Guild', logo: '/isg-emblem.png' },
-  { name: 'Edinburgh Whisky Academy', logo: '/ewa-emblem.png' },
-]
+const EDUCATION_ENTRIES = Object.values(institutes)
 
 const rowClass =
   'group flex items-center gap-4 border-b border-cream-200 px-2 py-4 transition-colors duration-300 hover:bg-cream-100'
@@ -67,7 +65,7 @@ export default function CompanyDirectory() {
                 src={c.logo}
                 alt=""
                 aria-hidden="true"
-                className="h-10 w-10 rounded-lg border border-cream-200 bg-milk object-contain p-1 transition-all duration-300 group-hover:border-gold-500/60 group-hover:shadow-gold-glow"
+                className="h-12 w-24 rounded bg-white object-contain p-1"
               />
               <span className="font-medium text-ink-900 transition-colors group-hover:text-burgundy-700">
                 {c.name}
@@ -88,7 +86,7 @@ export default function CompanyDirectory() {
                   src={c.logo}
                   alt=""
                   aria-hidden="true"
-                  className="h-10 w-10 rounded-lg border border-cream-200 bg-milk object-contain p-1 transition-all duration-300 group-hover:border-gold-500/60 group-hover:shadow-gold-glow"
+                  className="h-10 w-20 rounded bg-[#192635] object-contain p-1"
                 />
                 <span className="font-medium text-ink-900 transition-colors group-hover:text-burgundy-700">
                   {c.name}
