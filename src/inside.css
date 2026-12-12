@@ -164,6 +164,9 @@ html[lang] .catalog-results .directory-cta h2 { font-size: clamp(22px,1.94vw,34p
 .ink-detail button svg { margin-right: 5px; flex: none; width: 1.18em; height: 1.18em; }
 .ink-detail button[data-state=open] svg { rotate: 45deg; }
 .ink-detail > div { overflow: hidden; }
+/* Keep the accordion text in the HTML. Inactive panels cannot receive focus. */
+.ink-detail > div[data-state=closed] { height: 0; visibility: hidden; }
+.course-detail [hidden] { display: none; }
 .ink-detail > div > div { max-width: 68ch; padding-bottom: 1.3em; line-height: 1.65; color: #475640; font-size: clamp(16px,1.17vw,20px); }
 .ink-detail li { display: flex; gap: .6em; align-items: flex-start; }
 .ink-detail li + li { margin-top: .5em; }
@@ -365,9 +368,19 @@ html[lang] .reach > h1 { font-size: clamp(40px,4.8vw,83px); }
   .letter :is(input,textarea,select) { transition: border-color .18s, box-shadow .18s; }
 }
 @keyframes open-ink { from { height: 0; opacity: .15; } to { height: var(--radix-accordion-content-height); } }
-@keyframes close-ink { from { height: var(--radix-accordion-content-height); } to { height: 0; opacity: .2; } }
+@keyframes close-ink { from { height: var(--radix-accordion-content-height); visibility: visible; } to { height: 0; opacity: .2; visibility: hidden; } }
 @keyframes grow-line { from { scale: 1 0; } }
 @keyframes tasting { 0% { opacity: .05; } 46% { opacity: .83; } 100% { opacity: .45; } }
 @keyframes sparkle { 50% { opacity: .25; } }
 @keyframes ripple { 0% { opacity: 0; translate: 23px -4px; } 50% { opacity: 1; } 100% { opacity: 0; translate: -30px 9px; } }
 .chronicle-intro { font-size: clamp(16px,1.33vw,22px); margin-top: 1.1em; color: #425238; max-width: 68ch; }
+
+/* Keep the full programs, history, FAQs and navigation readable without JS. */
+@media (scripting: none) {
+  footer [style] { opacity: 1 !important; transform: none !important; }
+  .course-detail [hidden] { display: block; margin-top: 3rem; }
+  .ink-detail > div[data-state=closed] { height: auto; visibility: visible; animation: none; }
+  .ink-detail button { pointer-events: none; }
+  .ink-detail button svg, .tbilisi-time, .mast-toggle, .tour-control, .evening-toggle, .copy-address,
+  .stage-index button svg, .catalog-search, .stage-filters, .catalog-map .map-pin { display: none; }
+}

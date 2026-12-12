@@ -1,12 +1,15 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Link as LanguageLink, useLocation } from 'react-router'
+import { localizedPath } from '@/i18n/localePath'
 import BrandLogo from '@/components/BrandLogo'
 import { Link, NavLink } from '@/components/LocalizedLink'
 import { useLang } from '@/i18n/LanguageContext'
 import { stageLabels } from '@/lib/stages'
 
 export default function Navbar() {
-  const { lang, setLang, d: { nav } } = useLang()
+  const { lang, d: { nav } } = useLang()
+  const { pathname, search, hash } = useLocation()
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLButtonElement>(null)
   const links = [
@@ -44,8 +47,9 @@ export default function Navbar() {
         <div className="mast-end">
           <div role="group" aria-label={nav.switchLangAria} className="mast-langs">
             {(['ka', 'en'] as const).map(l => (
-              <button key={l} type="button" aria-pressed={lang === l}
-                onClick={() => { setOpen(false); setLang(l) }}>{l.toUpperCase()}</button>
+              <LanguageLink key={l} to={localizedPath(pathname, l) + search + hash} hrefLang={l}
+                aria-label={l === 'ka' ? 'ქართული' : 'English'} aria-current={lang === l ? 'page' : undefined}
+                onClick={() => setOpen(false)}>{l.toUpperCase()}</LanguageLink>
             ))}
           </div>
           <NavLink to="/contact" className="atlas-cta mast-contact">

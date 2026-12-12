@@ -33,13 +33,14 @@ body { background: var(--paper); }
 .mast-nav a, .shelf-all { transition: color .18s; }
 .mast-nav a:is(:hover,[aria-current]), .shelf-all:hover, .mobile-nav a[aria-current] { color: #b43c0b; }
 .mast-langs { margin-right: 2.45vw; padding-right: 1.85vw; border-right: 1px solid var(--rule); height: 1.55em; }
-.mast-langs button {
+.mast-langs a {
+  display: grid; place-items: center;
   min-width: 46px;
   min-height: 44px;
   font-size: .91em;
   color: #63694b;
 }
-.mast-langs button[aria-pressed=true] { font-weight: 750; color: var(--forest); }
+.mast-langs a[aria-current] { font-weight: 750; color: var(--forest); }
 .mast-toggle, .mobile-nav, .nav-veil { display: none; }
 .atlas-cta {
   flex: none;
@@ -213,6 +214,8 @@ html[lang] .directory-page h1, html[lang] .atlas-partners h2 {
 .directory-cta { gap: 2rem; margin-top: 3rem; flex-wrap: wrap; }
 html[lang] .directory-cta h2 { font-size: clamp(25px, 2.3vw, 39px); font-weight: 680; }
 .atlas-partners { background: white; color: var(--forest); padding-top: clamp(3.5rem, 6vw, 7rem); }
+.partner-intro { max-width: 68ch; font-size: clamp(16px,1.29vw,21px); margin-top: 1.25em; color: var(--muted-forest); line-height: 1.65; }
+.partner-intro a { text-decoration: underline; text-underline-offset: .18em; color: var(--forest); }
 .atlas-partners h3 { margin: 2.75em 0 1.3em; font-size: clamp(19px, 1.7vw, 29px); font-weight: 660; }
 .maker-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #c9c9bb; padding: 2.6vw 0 4vw; }
 .maker-row a { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; padding: 1.9vw 1vw; }
@@ -271,7 +274,7 @@ html[lang] .atlas-film button span:first-child { display: inline-grid; }
   :root { --mast: 72px; --shelf: 81px; }
   .atlas-width { width: calc(100% - 40px); }
   .mast-logo { width: clamp(133px, 40vw, 184px); }
-  .mast-langs button { min-width: 36px; }
+  .mast-langs a { min-width: 36px; }
   .atlas-scene { height: auto; display: flex; flex-direction: column; gap: 0; }
   html[lang] h1#atlas-heading { width: 100%; margin: .59em 0 .53em; font-size: min(10.5vw, 58px); line-height: 1.2; letter-spacing: -.014em; font-weight: 735; }
   html[lang='en'] h1#atlas-heading { font-size: min(7.6vw, 48px); }

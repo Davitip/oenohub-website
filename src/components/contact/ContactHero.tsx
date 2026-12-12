@@ -55,7 +55,7 @@ export default function ContactHero() {
             <path d="M555 1073 l64 -6 m30 3 l37 -5 M723 1003 l46 -5" />
           </g>
         </svg>
-        <div className="tbilisi-time"><MapPin size={21} aria-hidden />{ka ? 'თბილისი' : 'Tbilisi'}<time key={time}>{time}</time></div>
+        <div className="tbilisi-time" data-nosnippet=""><MapPin size={21} aria-hidden />{ka ? 'თბილისი' : 'Tbilisi'}<time key={time}>{time}</time></div>
       </div>
       <div className="folio-copy">
         <p>{ka ? 'მოგვწერე ან დაგვირეკე. შენს შეკითხვას შესაბამის გუნდს გადავცემთ.' : 'Email or call us. We’ll connect you with the right team.'}</p>

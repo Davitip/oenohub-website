@@ -14,7 +14,7 @@ export default function Details({ items, firstOpen = false }: { items: Item[]; f
               {title}<Plus aria-hidden="true" />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content><div>{body}</div></Accordion.Content>
+          <Accordion.Content forceMount><div>{body}</div></Accordion.Content>
         </Accordion.Item>
       ))}
     </Accordion.Root>

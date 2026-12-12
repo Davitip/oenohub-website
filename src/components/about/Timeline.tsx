@@ -35,7 +35,7 @@ export default function Timeline() {
                     <span className="index-no">0{i+1}</span>{title}<span className="story-marker" />
                   </Accordion.Trigger>
                 </Accordion.Header>
-                <Accordion.Content>
+                <Accordion.Content forceMount>
                   <div>
                     <p>{text}</p>
                     <Link to={destinations[i]} className="story-link">

@@ -1,0 +1,72 @@
+{
+  "/": {
+    "type": "WebPage",
+    "image": "/winery.webp",
+    "ka": {
+      "label": "მთავარი",
+      "title": "მევენახეობა და მეღვინეობა საქართველოში | OenoHub.ge",
+      "description": "OenoHub.ge აერთიანებს 11 კომპანიას. იპოვე პარტნიორი ვენახის მოვლისთვის, ღვინის წარმოებისთვის, ფილტრაციისთვის, ჩამოსხმისა და დისტრიბუციისთვის."
+    },
+    "en": {
+      "label": "Home",
+      "title": "Viticulture and Winemaking in Georgia | OenoHub.ge",
+      "description": "Find partners for vineyard management, winemaking, filtration, bottling and distribution. Explore 11 companies serving Georgia’s wine industry."
+    }
+  },
+  "/ecosystem/": {
+    "type": "CollectionPage",
+    "image": "/winery.webp",
+    "ka": {
+      "label": "კომპანიები",
+      "title": "ღვინის წარმოება, შეფუთვა და დისტრიბუცია | OenoHub.ge",
+      "description": "მოძებნე კომპანია ან მომსახურება. შეარჩიე ღვინის ფილტრაციის სისტემები, მინის ბოთლები, საცობები, ვენახის მონიტორინგი და ლოგისტიკა."
+    },
+    "en": {
+      "label": "Companies",
+      "title": "Winery Suppliers and Wine Distribution | OenoHub.ge",
+      "description": "Search 11 companies in Georgia by name or service. Find vineyard monitoring, wine filtration systems, glass bottles, cork closures and logistics."
+    }
+  },
+  "/education/": {
+    "type": "CollectionPage",
+    "image": "/academy.webp",
+    "ka": {
+      "label": "განათლება",
+      "title": "სომელიესა და ვისკის კურსები თბილისში | OenoHub.ge",
+      "description": "გაეცანი International Sommelier Guild-ისა და Edinburgh Whisky Academy-ის სასერტიფიკატო პროგრამებს თბილისში. შეარჩიე კურსი და გაიგე, როგორ ჩაეწერო."
+    },
+    "en": {
+      "label": "Education",
+      "title": "Sommelier and Whisky Courses in Tbilisi | OenoHub.ge",
+      "description": "Explore International Sommelier Guild and Edinburgh Whisky Academy certification courses in Tbilisi, Georgia. Compare programs and learn how to enroll."
+    }
+  },
+  "/about/": {
+    "type": "AboutPage",
+    "image": "/heritage.webp",
+    "ka": {
+      "label": "ჩვენ შესახებ",
+      "title": "OenoHub.ge-ის ისტორია და ღვინის ინდუსტრიის პარტნიორები",
+      "description": "გაიგე, როგორ დაიწყო OenoHub.ge-მ მცირე მარნებთან მუშაობა და როგორ ეხმარება დღეს 11 კომპანია ქართველ მევენახეებსა და მეღვინეებს."
+    },
+    "en": {
+      "label": "About us",
+      "title": "About OenoHub.ge and Our Wine Industry Partners",
+      "description": "Learn how OenoHub.ge grew from working with small Georgian wineries to a network of 11 companies supporting growers and winemakers across Georgia."
+    }
+  },
+  "/contact/": {
+    "type": "ContactPage",
+    "image": "/tbilisi.webp",
+    "ka": {
+      "label": "კონტაქტი",
+      "title": "კონტაქტი და სამუშაო საათები თბილისში | OenoHub.ge",
+      "description": "დაუკავშირდი OenoHub.ge-ს ტელეფონით, WhatsApp-ით ან ელფოსტით. მიიღე ინფორმაცია მარნის აღჭურვილობაზე, შეფუთვაზე, ლოგისტიკასა და სასწავლო პროგრამებზე."
+    },
+    "en": {
+      "label": "Contact",
+      "title": "Contact OenoHub.ge in Tbilisi, Georgia | Office Hours",
+      "description": "Contact the OenoHub.ge team in Tbilisi by phone, WhatsApp or email for help with winemaking, packaging, logistics or training. See our office hours."
+    }
+  }
+}

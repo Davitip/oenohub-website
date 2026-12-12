@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useLocation } from 'react-router'
 import { en } from './en'
-import { langFromPath, localizedPath } from './localePath'
+import { langFromPath } from './localePath'
 import { ka } from './ka'
 
 export type Lang = 'ka' | 'en'
@@ -13,7 +13,6 @@ const DICTS: Record<Lang, Dictionary> = { ka, en }
 
 interface LanguageContextValue {
   lang: Lang
-  setLang: (lang: Lang) => void
   /** The full dictionary for the active language. */
   d: Dictionary
   /** Resolve a dotted key path (e.g. 'nav.home') to a string. */
@@ -33,13 +32,9 @@ function resolvePath(dict: unknown, path: string): string {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const location = useLocation()
-  const navigate = useNavigate()
-  // The URL is the source of truth: /en/* renders English, everything else Georgian.
-  // localStorage only disambiguates the very first visit before any navigation.
   const lang: Lang = langFromPath(location.pathname)
 
   useEffect(() => {
-    document.documentElement.lang = lang
     window.localStorage.setItem(STORAGE_KEY, lang)
   }, [lang])
 
@@ -47,15 +42,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const d = DICTS[lang]
     return {
       lang,
-      setLang: (next: Lang) => {
-        if (next === lang) return
-        const target = localizedPath(location.pathname, next)
-        navigate(target + location.search + location.hash)
-      },
       d,
       t: (path: string) => resolvePath(d, path),
     }
-  }, [lang, location.pathname, location.search, location.hash, navigate])
+  }, [lang])
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
