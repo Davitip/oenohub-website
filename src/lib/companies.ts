@@ -104,9 +104,9 @@ export const COMPANIES: Company[] = [
   },
   {
     id: 'gs',
-    name: 'GS Consulting',
+    name: 'Global Spirits Consulting',
     logo: companyMarks.gs,
     category: 'logistics',
-    url: 'https://gsconsulting.ge',
+    url: 'https://gs.consulting/',
   },
 ]

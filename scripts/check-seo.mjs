@@ -24,3 +24,34 @@ for (const route of routes) {
   }
 }
 console.log('Verified metadata, assets, language links, sitemap and redirects for', routes.length, 'pages.')
+
+// Profiles must be reachable from a real, unfiltered landing page before JS runs.
+for (const prefix of ['', '/en']) {
+  const get = path => readFileSync(join('dist',prefix,path,'index.html'),'utf8')
+  const graphOf = html => JSON.parse(html.match(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])['@graph']
+  const names = new Set()
+  for (const parent of ['/ecosystem/', '/education/']) {
+    const html = get(parent)
+    const list = graphOf(html).find(node => node['@type'] === 'ItemList')
+    const children = routes.filter(r => r.path.startsWith(prefix+parent) && r.path !== prefix+parent)
+    assert(children.length > 0)
+    assert.deepEqual(list.itemListElement.map(i => i.url).sort(),children.map(r=>r.url).sort())
+    for (const child of children) {
+      const path = child.path.slice(prefix.length)
+      assert(html.includes('href="'+child.path+'"'),child.url+' missing parent link')
+      const page = get(path)
+      const graph = graphOf(page)
+      const ref = graph.find(n=>n['@type']==='ItemPage').mainEntity['@id']
+      const item = graph.find(n=>n['@id']===ref)
+      assert.equal(item.name,child.meta.label)
+      assert(!names.has(item.name))
+      names.add(item.name)
+      assert(page.includes(child.meta.lead) && page.includes(child.meta.prepare),child.url)
+      assert.equal(graph.find(n=>n['@type']==='BreadcrumbList').itemListElement[1].item, 'https://oenohub.ge'+prefix+parent)
+      assert(page.includes('href="'+prefix+parent+'"'))
+      assert(!page.includes('gsconsulting.ge') && !page.includes('chatgpt.site'))
+      assert(!item.logo?.includes('-proposal.'))
+    }
+  }
+  console.log(names.size,'unique businesses linked and prerendered for',prefix||'/')
+}

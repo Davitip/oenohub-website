@@ -159,10 +159,10 @@ export const ECO_COMPANIES: EcoCompany[] = [
   },
   {
     id: 'gs',
-    name: 'GS Consulting',
+    name: 'Global Spirits Consulting',
     logo: companyMarks.gs,
-    url: 'https://gsconsulting.ge',
-    linkLabel: 'gsconsulting.ge',
+    url: 'https://gs.consulting/',
+    linkLabel: 'gs.consulting',
     category: 'logistics',
   },
 ]

@@ -1,0 +1,482 @@
+{
+  "/ecosystem/vineai/": {
+    "type": "ItemPage",
+    "image": "/grow/vineyard.webp",
+    "id": "vineai",
+    "stage": "vineyard",
+    "related": [
+      "agroai",
+      "oeno"
+    ],
+    "ka": {
+      "label": "VineAI",
+      "title": "VineAI — ვენახის მონიტორინგი | OenoHub.ge",
+      "description": "VineAI.ge მევენახეს ვაზის ზრდის სატელიტურ რუკას, ფოთლის ფოტოს ანალიზსა და ამინდზე დაფუძნებულ დაავადებების რისკის პროგნოზს სთავაზობს.",
+      "topic": "ვენახის მონიტორინგი",
+      "lead": "VineAI-ში შეგიძლიათ ვენახის თითოეულ ნაკვეთზე ცალ-ცალკე აღრიცხოთ სამუშაოები და ხარჯები. საველე ვიზიტის დაგეგმვისას რუკაზე შეადარეთ ვაზის ზრდა და შეამოწმეთ მოსალოდნელი ამინდი.",
+      "question": "სად დავიწყო ვენახის დათვალიერება?",
+      "answer": "NDVI რუკაზე მოძებნეთ უბანი, რომელიც იმავე ნაკვეთის დანარჩენი ნაწილისგან განსხვავდება. ადგილზე შეამოწმეთ ვაზი და გადაიღეთ ფოთლის ფოტო. რუკის ფერი მიზეზს ვერ ადგენს, ამიტომ დაავადების შესაძლო ნიშნები აგრონომთან გადაამოწმეთ.",
+      "prepare": "პირველი ნაკვეთის დასამატებლად მოამზადეთ ვენახის მდებარეობა, საზღვრები და ვაზის ჯიში."
+    },
+    "en": {
+      "label": "VineAI",
+      "title": "VineAI — Vineyard monitoring | OenoHub.ge",
+      "description": "VineAI.ge combines vineyard satellite maps, grape leaf image analysis and weather-based disease risk forecasts for growers in Georgia.",
+      "topic": "Vineyard monitoring",
+      "lead": "VineAI keeps work records and seasonal costs separate for each vineyard parcel. Before a field visit, compare vine growth across the plot and check the forecast for the days ahead.",
+      "question": "Where should I start scouting my vineyard?",
+      "answer": "On the NDVI map, look for an area that differs from the rest of the same plot. Inspect the vines there and photograph a leaf. A colour change alone cannot identify the cause, so confirm possible disease symptoms with an agronomist.",
+      "prepare": "Have your vineyard location, parcel boundaries and grape variety ready when you set up the first plot."
+    }
+  },
+  "/ecosystem/agroai/": {
+    "type": "ItemPage",
+    "image": "/grow/ge-orchard.webp",
+    "id": "agroai",
+    "stage": "vineyard",
+    "related": [
+      "vineai",
+      "primelogistics"
+    ],
+    "ka": {
+      "label": "AgroAI",
+      "title": "AgroAI — ნაკვეთები და მორწყვის დაგეგმვა | OenoHub.ge",
+      "description": "AgroAI.ge ფერმერებს ნაკვეთების რუკაზე მონიშვნაში, ტენიანობისა და ამინდის შედარებასა და მორწყვის დაგეგმვაში ეხმარება.",
+      "topic": "ნაკვეთები და მორწყვის დაგეგმვა",
+      "lead": "თუ რამდენიმე კულტურა მოგყავთ, AgroAI-ში თითოეული ნაკვეთისთვის შეგიძლიათ დააკვირდეთ ნალექს, ნიადაგის ტენიანობასა და წყლის საჭიროებას. მაგალითად, ვაშლის ბაღისთვის მთავარი კითხვა შეიძლება მორწყვის დრო იყოს, ჩაის პლანტაციისთვის კი კრეფისთვის შესაფერისი დღე.",
+      "question": "როგორ შევადარო ორი ნაკვეთი?",
+      "answer": "მონიშნეთ ორივე ნაკვეთის საზღვრები და შეადარეთ ერთი და იმავე პერიოდის მონაცემები. გაითვალისწინეთ, რომ სხვადასხვა კულტურას განსხვავებული წყლის მოთხოვნილება აქვს. გადაწყვეტილებამდე ადგილზე შეამოწმეთ ნიადაგიც.",
+      "prepare": "მიუთითეთ კულტურა, ფართობი და ადგილმდებარეობა. თუ მორწყვას გეგმავთ, ჩაინიშნეთ ბოლო მორწყვის თარიღი."
+    },
+    "en": {
+      "label": "AgroAI",
+      "title": "AgroAI — Field mapping and irrigation planning | OenoHub.ge",
+      "description": "AgroAI.ge helps farmers map plots, compare rainfall and soil moisture, and plan irrigation for orchards, tea and other crops in Georgia.",
+      "topic": "Field mapping and irrigation planning",
+      "lead": "AgroAI lets growers follow rainfall, soil moisture and water needs separately for each field. An apple grower might check when an orchard needs water, while a tea grower might look for a dry day for picking.",
+      "question": "How can I compare two fields?",
+      "answer": "Map both boundaries and compare readings for the same dates. Account for the water requirements of each crop. Check conditions in the field before making an irrigation decision.",
+      "prepare": "Start with the crop, area and location of each field. For irrigation planning, record the date you last watered it."
+    }
+  },
+  "/ecosystem/oeno/": {
+    "type": "ItemPage",
+    "image": "/cellar.webp",
+    "id": "oeno",
+    "stage": "winery",
+    "related": [
+      "aeb",
+      "filtrox"
+    ],
+    "ka": {
+      "label": "Oeno.ge",
+      "title": "Oeno.ge — ენოლოგიური პროდუქტების კატალოგი | OenoHub.ge",
+      "description": "Oeno.ge-ზე მეღვინეებისთვის ქართულად არის აღწერილი AEB-ის ენოლოგიური პროდუქტები, ღვინის წარმოების პროტოკოლები და დოზირების კალკულატორები.",
+      "topic": "ენოლოგიური პროდუქტების კატალოგი",
+      "lead": "Oeno.ge-ზე პროდუქტის მოძებნა წარმოების ეტაპის მიხედვით შეგიძლიათ. დუღილისთვის ცალკეა თავმოყრილი საფუარი და საკვები ნივთიერებები, ღვინის დამუშავებისთვის კი გამწმენდი და მასტაბილიზებელი საშუალებები.",
+      "question": "სად ვნახო კონკრეტული პროდუქტის გამოყენების პირობები?",
+      "answer": "კატალოგში აირჩიეთ კატეგორია და გახსენით პროდუქტის აღწერა. შეადარეთ დანიშნულება და გამოყენების პირობები ტექნიკურ ფურცელს. თუ ინფორმაცია არასრულია, კონსულტაციისთვის მიუთითეთ პროდუქტის სრული დასახელება.",
+      "prepare": "კონსულტაციისთვის მოამზადეთ ღვინის ტიპი, პარტიის მოცულობა და ტექნოლოგიური ეტაპი."
+    },
+    "en": {
+      "label": "Oeno.ge",
+      "title": "Oeno.ge — Winemaking product catalogue | OenoHub.ge",
+      "description": "Explore the Georgian-language AEB catalogue on Oeno.ge, with winemaking protocols, technical product descriptions and dosage calculators.",
+      "topic": "Winemaking product catalogue",
+      "lead": "Oeno.ge organises cellar supplies by production stage. Look under fermentation for yeasts and nutrients, or use the clarification and stabilisation categories when preparing wine for bottling.",
+      "question": "Where do I check how a product is used?",
+      "answer": "Open the catalogue category and select the named product. Compare its stated purpose and application conditions with the technical sheet. If any details are missing, use the full product name when requesting advice.",
+      "prepare": "Include the style of wine, batch volume and production stage in your enquiry."
+    }
+  },
+  "/ecosystem/aeb-group/": {
+    "type": "ItemPage",
+    "image": "/casks.webp",
+    "id": "aeb",
+    "stage": "winery",
+    "related": [
+      "oeno",
+      "dorsan"
+    ],
+    "ka": {
+      "label": "AEB Group",
+      "title": "AEB Group — საფუარი და ფერმენტები ღვინისთვის | OenoHub.ge",
+      "description": "AEB Group-ის ღვინის საფუარი, საკვები ნივთიერებები, ფერმენტები და ტანინები. იხილეთ პროდუქციის ქართული კატალოგი და შეარჩიეთ კატეგორია.",
+      "topic": "საფუარი და ფერმენტები ღვინისთვის",
+      "lead": "იტალიური AEB Group-ის ენოლოგიური პროდუქცია მეღვინეს სხვადასხვა ამოცანაში ეხმარება. Oeno.ge-ის ქართულ კატალოგში ნახავთ როგორც დუღილისთვის განკუთვნილ პროდუქტებს, ისე ღვინის სტაბილიზაციისა და გაწმენდის საშუალებებს.",
+      "question": "როგორ ვიპოვო საფუარი კონკრეტული სტილის ღვინისთვის?",
+      "answer": "გახსენით ფერმენტაციის საფუარის განყოფილება და მოძებნეთ სასურველი ტიპის ღვინო. სადაც მითითებულია, შეადარეთ პროდუქტების არომატული პროფილი და გამოყენების პირობები.",
+      "prepare": "მიუთითეთ ყურძნის ჯიში, ღვინის სტილი და პროდუქტის დასახელება, თუ ის უკვე შერჩეული გაქვთ."
+    },
+    "en": {
+      "label": "AEB Group",
+      "title": "AEB Group — Wine yeasts and enzymes | OenoHub.ge",
+      "description": "Find AEB Group wine yeasts, nutrients, enzymes and tannins in the Georgian product catalogue. Compare options for your winemaking stage.",
+      "topic": "Wine yeasts and enzymes",
+      "lead": "Italian supplier AEB Group offers products for several stages of winemaking. The Georgian catalogue on Oeno.ge covers fermentation as well as clarification and stabilisation.",
+      "question": "How do I find yeast for a particular wine style?",
+      "answer": "Open the fermentation yeast category and look for the type of wine you intend to produce. Compare the aroma descriptions and application conditions where the manufacturer supplies them.",
+      "prepare": "Include the grape variety, target wine style and any product name you have shortlisted."
+    }
+  },
+  "/ecosystem/filtrox/": {
+    "type": "ItemPage",
+    "image": "/cellar.webp",
+    "id": "filtrox",
+    "stage": "winery",
+    "related": [
+      "dorsan",
+      "oeno"
+    ],
+    "ka": {
+      "label": "FILTROX",
+      "title": "FILTROX — ღვინისა და ლუდის ფილტრაცია | OenoHub.ge",
+      "description": "FILTROX-ის საფილტრი ფირფიტები, მოდულები და ფილტრაციის სისტემები ღვინისა და ლუდის მწარმოებლებისთვის საქართველოში.",
+      "topic": "ღვინისა და ლუდის ფილტრაცია",
+      "lead": "FILTROX-ის ქართული წარმომადგენლობის გვერდზე შეგიძლიათ გაეცნოთ ღვინისა და სხვა სასმელების ფილტრაციის ტექნოლოგიებს. არჩევანი დამოკიდებულია სასმელზე, ფილტრაციის ეტაპსა და მარნის არსებულ დანადგარზე.",
+      "question": "როდის ვიკითხო ფირფიტა და როდის მოდული?",
+      "answer": "ჯერ გადაამოწმეთ ფილტრის მოდელი. ფირფიტისა და მოდულის ფორმატი განსხვავდება და ერთი მეორეს პირდაპირ ვერ შეცვლის. მომწოდებელს გაუგზავნეთ დანადგარის მონაცემები, რომ თავსებადი ვარიანტი შემოგთავაზოთ.",
+      "prepare": "შეაგროვეთ დანადგარის მოდელი, საათობრივი წარმადობა, სასმელის ტიპი და სასურველი შედეგი."
+    },
+    "en": {
+      "label": "FILTROX",
+      "title": "FILTROX — Wine and beer filtration | OenoHub.ge",
+      "description": "Explore FILTROX filter sheets, modules and filtration systems available to wine and beer producers in Georgia, with local technical support.",
+      "topic": "Wine and beer filtration",
+      "lead": "FILTROX Georgia presents filtration options for wineries and beverage producers. The appropriate format depends on the beverage, the filtration stage and the equipment already installed.",
+      "question": "Should I ask for sheets or modules?",
+      "answer": "Check the filter model first. A sheet and a module fit different housings and cannot simply be exchanged. Send the equipment details to the supplier to identify compatible formats.",
+      "prepare": "Include the equipment model, hourly throughput, beverage type and the result you need."
+    }
+  },
+  "/ecosystem/dorsan-filtration/": {
+    "type": "ItemPage",
+    "image": "/casks.webp",
+    "id": "dorsan",
+    "stage": "winery",
+    "related": [
+      "filtrox",
+      "aeb"
+    ],
+    "ka": {
+      "label": "Dorsan Filtration",
+      "title": "Dorsan Filtration — ღვინის საფილტრი ფირფიტები | OenoHub.ge",
+      "description": "Dorsan Filtration-ის საფილტრი ფირფიტები და მასალები მარნისთვის. გაიგეთ, რა ზომები და ტექნიკური მონაცემები სჭირდება მომწოდებელს.",
+      "topic": "ღვინის საფილტრი ფირფიტები",
+      "lead": "ესპანური Dorsan Filtration ღვინის საწარმოებს საფილტრ მასალებს სთავაზობს. ახალი პარტიისთვის ფირფიტების შერჩევისას მნიშვნელოვანია ჩარჩოს ზომა და ისიც, რომელ ეტაპზე აპირებთ ღვინის გაფილტვრას.",
+      "question": "როგორ შევარჩიო არსებული ფირფიტის შემცვლელი?",
+      "answer": "გადაუღეთ ფოტო შეფუთვაზე დატანილ კოდს და გაზომეთ ფირფიტის ორივე გვერდი. მიუთითეთ, რისთვის იყენებდით ძველ ფირფიტას. სხვადასხვა მწარმოებლის კოდების შესაბამისობა ტექნიკურ სპეციალისტთან გადაამოწმეთ.",
+      "prepare": "ფასის მისაღებად გაგზავნეთ ზომა, საჭირო ფირფიტების რაოდენობა და არსებული მასალის კოდი ან ფოტო."
+    },
+    "en": {
+      "label": "Dorsan Filtration",
+      "title": "Dorsan Filtration — Wine filter sheets | OenoHub.ge",
+      "description": "Find Dorsan Filtration sheets and filter media for wineries. Check which dimensions and product details to supply when requesting a replacement.",
+      "topic": "Wine filter sheets",
+      "lead": "Spanish supplier Dorsan Filtration offers filter media for wine production. When selecting sheets for a new batch, consider both the frame dimensions and the point at which you plan to filter the wine.",
+      "question": "How can I replace a sheet I already use?",
+      "answer": "Photograph the code on the packaging and measure both sides of the sheet. Explain the purpose of the previous grade. Ask a technical specialist to confirm equivalence between different manufacturers’ grades.",
+      "prepare": "Send the sheet dimensions, required quantity and a reference code or photo for a quotation."
+    }
+  },
+  "/ecosystem/vidrala/": {
+    "type": "ItemPage",
+    "image": "/saperavi.webp",
+    "id": "vidrala",
+    "stage": "bottling",
+    "related": [
+      "estal",
+      "portugaliacork"
+    ],
+    "ka": {
+      "label": "Vidrala",
+      "title": "Vidrala — მინის ბოთლები საქართველოში | OenoHub.ge",
+      "description": "Vidrala-ს მინის ბოთლები ღვინის, ცქრიალა ღვინის, ლუდისა და სპირტიანი სასმელებისთვის საქართველოში. შეადარეთ ფორმა, ტევადობა და ყელის ტიპი.",
+      "topic": "მინის ბოთლები საქართველოში",
+      "lead": "Vidrala-ს ქართულ კატალოგში მინის ტარის შერჩევა სასმელის ტიპით დაიწყეთ. ერთი და იმავე ტევადობის ბოთლებს შეიძლება განსხვავებული სიმაღლე, დიამეტრი და ყელი ჰქონდეთ. ეს მონაცემები ჩამოსხმის ხაზისა და ყუთის შერჩევაზეც მოქმედებს.",
+      "question": "რას ვამოწმებ ბოთლის მოდელის შეცვლისას?",
+      "answer": "ძველი და ახალი მოდელების ნახაზებზე შეადარეთ ძირის დიამეტრი, საერთო სიმაღლე და ყელის სპეციფიკაცია. ეტიკეტის დაბეჭდვამდე გადაამოწმეთ ბოთლის სწორი ზედაპირის სიმაღლეც.",
+      "prepare": "მომწოდებელს გაუგზავნეთ სასმელის ტიპი, ბოთლის ტევადობა, ფერი, რაოდენობა და მიწოდების სასურველი თარიღი."
+    },
+    "en": {
+      "label": "Vidrala",
+      "title": "Vidrala — Glass bottles in Georgia | OenoHub.ge",
+      "description": "Compare Vidrala glass bottles for wine, sparkling wine, beer and spirits in Georgia by capacity, shape and neck finish.",
+      "topic": "Glass bottles in Georgia",
+      "lead": "Start with the beverage category in the Georgian Vidrala catalogue. Two bottles with the same capacity may have different heights, diameters and neck finishes. These dimensions affect the filling line and case size.",
+      "question": "What should I check before switching bottle models?",
+      "answer": "Compare the base diameter, overall height and neck finish on the two drawings. Check how much straight glass is available for the label before ordering a print run.",
+      "prepare": "Specify beverage type, capacity, colour, order size and preferred delivery date."
+    }
+  },
+  "/ecosystem/estal/": {
+    "type": "ItemPage",
+    "image": "/corks.webp",
+    "id": "estal",
+    "stage": "bottling",
+    "related": [
+      "vidrala",
+      "agglotap"
+    ],
+    "ka": {
+      "label": "ESTAL",
+      "title": "ESTAL — ღვინისა და ცქრიალა ღვინის ბოთლები | OenoHub.ge",
+      "description": "ESTAL-ის მინის ბოთლები ღვინისა და ცქრიალა ღვინისთვის. შეარჩიეთ სილუეტი, შეამოწმეთ ეტიკეტის ზომა და მოითხოვეთ ინფორმაცია კონკრეტულ მოდელზე.",
+      "topic": "ღვინისა და ცქრიალა ღვინის ბოთლები",
+      "lead": "ესპანური ESTAL-ის კატალოგში მარნებს შეუძლიათ შეადარონ სხვადასხვა დიზაინის მინის ბოთლები. შეფუთვის შერჩევისას გაითვალისწინეთ, როგორ ჯდება ბოთლის ფორმა თქვენი ღვინის სერიაში და რა ადგილი რჩება ეტიკეტისთვის.",
+      "question": "შეიძლება ერთი დიზაინი გამოვიყენო ჩვეულებრივი და ცქრიალა ღვინისთვის?",
+      "answer": "მსგავსი გარეგნობა საკმარისი არ არის. ცქრიალა ღვინისთვის შეარჩიეთ ამ დანიშნულების მოდელი და მწარმოებელთან გადაამოწმეთ წნევის მოთხოვნები, ყელის ტიპი და დახურვის მეთოდი.",
+      "prepare": "გამოგზავნეთ ESTAL-ის კატალოგის ბმული ან მოდელის კოდი, სასმელის ტიპი და დაგეგმილი ტირაჟი."
+    },
+    "en": {
+      "label": "ESTAL",
+      "title": "ESTAL — Wine and sparkling wine bottles | OenoHub.ge",
+      "description": "Explore ESTAL glass bottles for still and sparkling wine. Compare silhouettes, label space and closure options before asking about a specific model.",
+      "topic": "Wine and sparkling wine bottles",
+      "lead": "Spanish glass specialist ESTAL offers different bottle designs for wine collections. Consider how the shoulder and base of each model fit your range and how much room the shape leaves for a label.",
+      "question": "Can I use the same design for still and sparkling wine?",
+      "answer": "Similar shapes can have different specifications. Select a bottle expressly designed for sparkling wine and confirm its pressure rating, neck finish and closure system with the manufacturer.",
+      "prepare": "Include the ESTAL catalogue link or model code, beverage type and expected bottling run."
+    }
+  },
+  "/ecosystem/portugalia-cork/": {
+    "type": "ItemPage",
+    "image": "/corks.webp",
+    "id": "portugaliacork",
+    "stage": "bottling",
+    "related": [
+      "agglotap",
+      "vidrala"
+    ],
+    "ka": {
+      "label": "Portugalia Cork",
+      "title": "Portugalia Cork — ბუნებრივი კორპის საცობები | OenoHub.ge",
+      "description": "Portugalia Cork-ის პორტუგალიური საცობები ღვინისა და სპირტიანი სასმელებისთვის საქართველოში. გაიგეთ, რა მონაცემებია საჭირო საცობის შესარჩევად.",
+      "topic": "ბუნებრივი კორპის საცობები",
+      "lead": "ბუნებრივი კორპის საცობის შერჩევა ბოთლის ყელის ზუსტი ზომებით იწყება. Portugalia Cork-ის ქართულ გვერდზე წარმოდგენილია როგორც ღვინის, ისე ცქრიალა და სპირტიანი სასმელებისთვის განკუთვნილი საცობები.",
+      "question": "რატომ სჭირდება მომწოდებელს ბოთლის ნახაზი?",
+      "answer": "ნახაზზე ჩანს ყელის შიდა ზომები. ამ მონაცემებს მომწოდებელი ადარებს საცობის დიამეტრსა და სიგრძეს. თუ ორ ბოთლს სხვადასხვა მომწოდებელი ჰყავს, თითოეული მოდელი ცალკე შეამოწმეთ.",
+      "prepare": "მოამზადეთ ყელის ნახაზი, სასმელის ტიპი, შენახვის დაგეგმილი ვადა და საცობების რაოდენობა."
+    },
+    "en": {
+      "label": "Portugalia Cork",
+      "title": "Portugalia Cork — Natural cork closures | OenoHub.ge",
+      "description": "Find Portugalia Cork stoppers from Portugal for wine and spirits in Georgia. Check which bottle measurements help determine the right closure.",
+      "topic": "Natural cork closures",
+      "lead": "Choosing a natural cork starts with the inside dimensions of the bottle neck. The local Portugalia Cork range includes closures for still wine, sparkling wine and spirits.",
+      "question": "Why does the supplier need a bottle drawing?",
+      "answer": "The drawing shows the internal neck profile. The supplier compares those measurements with the diameter and length of a stopper. If two suppliers make your bottles, check each model separately.",
+      "prepare": "Provide a neck drawing, beverage type, intended storage period and number of closures."
+    }
+  },
+  "/ecosystem/agglotap/": {
+    "type": "ItemPage",
+    "image": "/corks.webp",
+    "id": "agglotap",
+    "stage": "bottling",
+    "related": [
+      "portugaliacork",
+      "estal"
+    ],
+    "ka": {
+      "label": "AggloTap",
+      "title": "AggloTap — ღვინის ტექნიკური საცობები | OenoHub.ge",
+      "description": "AggloTap-ის ტექნიკური და აგლომერირებული საცობები ღვინისა და ცქრიალა ღვინისთვის. ნახეთ, რა უნდა შეამოწმოთ საცდელ ჩამოსხმამდე.",
+      "topic": "ღვინის ტექნიკური საცობები",
+      "lead": "AggloTap-ის ასორტიმენტში სხვადასხვა ტიპის ტექნიკური საცობია. ჩვეულებრივი და ცქრიალა ღვინის ჩამოსხმისას განსხვავდება როგორც ბოთლის ყელი, ისე საცობის მიმართ მოთხოვნები.",
+      "question": "როგორ დავგეგმო საცდელი ჩამოსხმა?",
+      "answer": "შეათანხმეთ საცობის ნიმუში მომწოდებელთან და შეამოწმეთ ის იმავე ბოთლსა და დანადგარზე, რომლებსაც წარმოებაში გამოიყენებთ. ჩაიწერეთ მოდელის კოდი, რომ განმეორებითი შეკვეთისას ზუსტად მიუთითოთ შერჩეული ვარიანტი.",
+      "prepare": "მიუთითეთ ბოთლის მოდელი, ღვინის ტიპი, ჩამოსასხმელი ხაზის მონაცემები და საცდელი პარტიის მოცულობა."
+    },
+    "en": {
+      "label": "AggloTap",
+      "title": "AggloTap — Technical wine corks | OenoHub.ge",
+      "description": "Compare AggloTap technical and agglomerated corks for still and sparkling wine. Prepare a closure trial for your bottling line.",
+      "topic": "Technical wine corks",
+      "lead": "AggloTap makes several types of technical stoppers. Still and sparkling wines have different closure requirements, and the neck finish of the bottle also affects the choice.",
+      "question": "How should I plan a bottling trial?",
+      "answer": "Ask the supplier about a sample and test it on the same bottle and equipment you intend to use in production. Record the reference code so that you can identify the selected closure when reordering.",
+      "prepare": "Share the bottle model, wine type, bottling equipment details and trial batch size."
+    }
+  },
+  "/ecosystem/winelens/": {
+    "type": "ItemPage",
+    "image": "/cellar.webp",
+    "id": "winelens",
+    "stage": "distribution",
+    "related": [
+      "primelogistics",
+      "winehub"
+    ],
+    "ka": {
+      "label": "WineLens",
+      "title": "WineLens — ღვინის შენახვა და შეკვეთები | OenoHub.ge",
+      "description": "WineLens.ge ღვინის შენახვასა და შეკვეთების დამუშავებას გთავაზობთ თბილისსა და ბათუმში, Georgian Wines Hub-ის ბაზაზე.",
+      "topic": "ღვინის შენახვა და შეკვეთები",
+      "lead": "მარნისთვის, რომელიც ღვინოს სხვადასხვა ქალაქში გზავნის, მნიშვნელოვანია გაითვალისწინოს როგორც მარაგის შენახვა, ისე შეკვეთების მომზადება. WineLens-ის სერვისებზე მოთხოვნისას ეს ორი საჭიროება ცალ-ცალკე აღწერეთ.",
+      "question": "როგორ დავთვალო საწყობისა და შეკვეთების მოცულობა?",
+      "answer": "თითოეული დასახელებისთვის ჩამოწერეთ ბოთლებისა და ყუთების რაოდენობა. ცალკე მიუთითეთ, საშუალოდ რამდენ შეკვეთას იღებთ კვირაში და რამდენი სხვადასხვა ღვინოა ერთ შეკვეთაში.",
+      "prepare": "დაურთეთ სასურველი ქალაქი, შენახვის პერიოდი და ყველაზე დატვირთული სეზონის სავარაუდო მოცულობა."
+    },
+    "en": {
+      "label": "WineLens",
+      "title": "WineLens — Wine storage and order handling | OenoHub.ge",
+      "description": "WineLens.ge offers wine storage and order processing in Tbilisi and Batumi through Georgian Wines Hub. Plan inventory and order volumes for your cellar.",
+      "topic": "Wine storage and order handling",
+      "lead": "A winery shipping to several cities may need both space to hold inventory and help preparing individual orders. Separate the two requirements when asking WineLens about its services.",
+      "question": "How can I estimate storage and fulfilment needs?",
+      "answer": "List the number of bottles and cases for each wine. Then estimate your weekly order count and the number of different wines in a typical order.",
+      "prepare": "Specify your preferred city, storage period and estimated peak-season volume."
+    }
+  },
+  "/ecosystem/prime-logistics/": {
+    "type": "ItemPage",
+    "image": "/distribution.webp",
+    "id": "primelogistics",
+    "stage": "distribution",
+    "related": [
+      "winelens",
+      "winehub"
+    ],
+    "ka": {
+      "label": "Prime Logistics",
+      "title": "Prime Logistics — სასმელების გადაზიდვა პალეტებით | OenoHub.ge",
+      "description": "Prime Logistics Group ღვინოს, ლუდსა და სპირტიან სასმელებს პალეტებით გადაზიდავს. გაიგეთ, როგორ დაითვალოთ ტვირთი და მოითხოვოთ ფასი.",
+      "topic": "სასმელების გადაზიდვა პალეტებით",
+      "lead": "Prime Logistics-ის საიტზე შეგიძლიათ გამოიყენოთ პალეტების კალკულატორი. შეარჩიეთ სასმელის შეფუთვა ან მიუთითეთ ყუთის საკუთარი ზომები. გაანგარიშება განსაკუთრებით გამოსადეგია, როცა შეკვეთა ბოთლების რაოდენობით გაქვთ მიღებული.",
+      "question": "რა ინფორმაცია მჭირდება ტრანსპორტირების ფასისთვის?",
+      "answer": "ჯერ დააზუსტეთ რამდენი ბოთლია ერთ ყუთში და რა წონა აქვს შეფუთულ ყუთს. შემდეგ მიუთითეთ პალეტის ზომა, დასაშვები სიმაღლე, ჩატვირთვისა და დანიშნულების ადგილები.",
+      "prepare": "მოთხოვნას დაურთეთ დაგეგმილი თარიღი, პალეტების რაოდენობა, მთლიანი წონა და მარშრუტი."
+    },
+    "en": {
+      "label": "Prime Logistics",
+      "title": "Prime Logistics — Pallet transport for beverages | OenoHub.ge",
+      "description": "Prime Logistics Group transports wine, beer and spirits by pallet. Estimate shipment size and prepare a freight enquiry for your route.",
+      "topic": "Pallet transport for beverages",
+      "lead": "Use the Prime Logistics pallet calculator to select a packaging format or enter custom case dimensions. It helps convert a customer order expressed in bottles into a shipment estimate.",
+      "question": "What information is needed for a freight quote?",
+      "answer": "Confirm the number of bottles per case and the packed weight of each case. Specify pallet dimensions, maximum stack height and the collection and delivery locations.",
+      "prepare": "Include your target date, number of pallets, gross weight and route."
+    }
+  },
+  "/ecosystem/wine-hub/": {
+    "type": "ItemPage",
+    "image": "/estate.webp",
+    "id": "winehub",
+    "stage": "distribution",
+    "related": [
+      "winelens",
+      "primelogistics"
+    ],
+    "ka": {
+      "label": "Wine Hub",
+      "title": "Wine Hub — ქართული ღვინის დისტრიბუცია | OenoHub.ge",
+      "description": "Wine Hub მცირე და საშუალო მარნების ღვინისა და სპირტიანი სასმელების დისტრიბუციაზე მუშაობს. მოამზადეთ ღვინის სია პარტნიორობისთვის.",
+      "topic": "ქართული ღვინის დისტრიბუცია",
+      "lead": "Wine Hub-ის საქმიანობა მცირე და საშუალო მარნების ღვინის რეალიზაციით დაიწყო. დისტრიბუციაზე საუბრისას მარნისთვის სასარგებლოა გამოყოს, რომელი ღვინის მიწოდებას შეძლებს მთელი წლის განმავლობაში და რომელია შეზღუდული გამოშვება.",
+      "question": "რა უნდა შევიტანო ღვინის შეთავაზებაში?",
+      "answer": "თითოეული ღვინისთვის მიუთითეთ ჯიში, წარმოშობის ადგილი, მოსავლის წელი და ბოთლის მოცულობა. დაურთეთ მოკლე აღწერა, ხელმისაწვდომი რაოდენობა და პირობები, რომლებსაც სავაჭრო პარტნიორს სთავაზობთ.",
+      "prepare": "მიუთითეთ მარნის სახელი, საკონტაქტო პირი და თქვენთვის საინტერესო გაყიდვის არხი."
+    },
+    "en": {
+      "label": "Wine Hub",
+      "title": "Wine Hub — Georgian wine distribution | OenoHub.ge",
+      "description": "Wine Hub works with small and medium-sized wineries on wine and spirits distribution. Prepare a list of your wines for a partnership enquiry.",
+      "topic": "Georgian wine distribution",
+      "lead": "Wine Hub began by helping smaller Georgian wineries distribute their wines. For a distribution discussion, distinguish wines you can supply throughout the year from limited releases.",
+      "question": "What goes in a wine offer?",
+      "answer": "List the grape variety, origin, vintage and bottle size for each wine. Add a brief description, available quantities and proposed terms for trade partners.",
+      "prepare": "Include your winery name, point of contact and the sales channel you want to reach."
+    }
+  },
+  "/ecosystem/global-spirits-consulting/": {
+    "type": "ItemPage",
+    "image": "/edu-whisky.png",
+    "id": "gs",
+    "stage": "distribution",
+    "related": [
+      "oeno",
+      "ewa"
+    ],
+    "ka": {
+      "label": "Global Spirits Consulting",
+      "title": "Global Spirits Consulting — დისტილერიის კონსულტაცია | OenoHub.ge",
+      "description": "Global Spirits Consulting (GSC) თბილისში მუშაობს დისტილერიის დაპროექტებაზე, სპირტიანი სასმელების რეცეპტურაზე, ხარისხის კონტროლსა და ექსპორტზე.",
+      "topic": "დისტილერიის კონსულტაცია",
+      "lead": "Global Spirits Consulting ეხმარება როგორც ახალ დისტილერიებს, ისე მოქმედ მწარმოებლებს. ახალი საწარმოსთვის სამუშაო შეიძლება დაიწყოს სივრცისა და დანადგარების დაგეგმვით. მოქმედი საწარმოსთვის საწყისი წერტილი ხშირად პროცესების აუდიტი ან ახალი სასმელის შემუშავებაა.",
+      "question": "რას მოიცავს კონსულტაცია ჭაჭის ან ვისკის მწარმოებლისთვის?",
+      "answer": "GSC-ის მომსახურებებში შედის რეცეპტურის შემუშავება, ხარისხის კონტროლის სისტემები, პერსონალის სწავლება და საექსპორტო სტრატეგია. პირველი შეხვედრისთვის გამოყავით მთავარი ამოცანა და ბაზარი, რომლისთვისაც პროდუქტს ამზადებთ.",
+      "prepare": "აღწერეთ სასმელის კატეგორია, პროექტის ეტაპი, წარმოების სავარაუდო მოცულობა და სამიზნე ქვეყანა."
+    },
+    "en": {
+      "label": "Global Spirits Consulting",
+      "title": "Global Spirits Consulting — Distillery consulting | OenoHub.ge",
+      "description": "Global Spirits Consulting (GSC) in Tbilisi advises on distillery design, spirits recipes, quality control systems and export strategy.",
+      "topic": "Distillery consulting",
+      "lead": "Global Spirits Consulting works with new distilleries and existing producers. A new facility may start with layout and equipment planning. An established producer may need a production audit or help developing a new spirit.",
+      "question": "What can a chacha or whisky producer discuss with GSC?",
+      "answer": "Services include recipe development, quality control systems, staff training and export strategy. Start with the problem you need to solve and the market you intend to serve.",
+      "prepare": "Describe your spirits category, project stage, expected production volume and target country."
+    }
+  },
+  "/education/international-sommelier-guild/": {
+    "type": "ItemPage",
+    "image": "/edu-sommelier.png",
+    "id": "isg",
+    "stage": "education",
+    "related": [
+      "ewa",
+      "winehub"
+    ],
+    "ka": {
+      "label": "International Sommelier Guild",
+      "title": "International Sommelier Guild — სომელიეს კურსი თბილისში | OenoHub.ge",
+      "description": "International Sommelier Guild-ის (ISG) სომელიეს პროგრამა თბილისში. გაეცანით ღვინის დეგუსტაციის, სერვისისა და სერტიფიცირების ეტაპებს.",
+      "topic": "სომელიეს კურსი თბილისში",
+      "lead": "OenoHub-ის საგანმანათლებლო პროგრამაში სომელიეს მომზადება აერთიანებს ღვინის რეგიონების შესწავლას, დეგუსტაციასა და სტუმრის მომსახურებას. კურსი საინტერესოა როგორც რესტორნის თანამშრომლებისთვის, ისე ღვინის სფეროში კარიერის დაწყების მსურველებისთვის.",
+      "question": "რას ვისწავლი დეგუსტაციის ნაწილში?",
+      "answer": "პრაქტიკულ შეხვედრებზე მონაწილეები აკვირდებიან ღვინის არომატსა და სტრუქტურას და სწავლობენ შეფასების დასაბუთებას. პროგრამაში შედის ბრმა დეგუსტაციაც. ჩარიცხვამდე დააზუსტეთ, რომელ დონეზეა განკუთვნილი მომდევნო ჯგუფი და როგორ ტარდება გამოცდა.",
+      "prepare": "მიუთითეთ ღვინოსთან მუშაობის გამოცდილება და სასურველი განრიგი. მოითხოვეთ მიმდინარე პროგრამა, საფასური და დაწყების თარიღი."
+    },
+    "en": {
+      "label": "International Sommelier Guild",
+      "title": "International Sommelier Guild — Sommelier course in Tbilisi | OenoHub.ge",
+      "description": "Explore International Sommelier Guild (ISG) training in Tbilisi. Learn about wine tasting, restaurant service and the steps towards certification.",
+      "topic": "Sommelier course in Tbilisi",
+      "lead": "The sommelier programme offered through OenoHub combines wine regions, guided tasting and guest service. It is relevant to restaurant staff and people starting a career in wine.",
+      "question": "What will I learn during tasting sessions?",
+      "answer": "Participants practise identifying aromas and structure and explaining their assessment of a wine. The programme also covers blind tasting. Before enrolling, ask about the level of the next group and the examination format.",
+      "prepare": "Mention your experience with wine and preferred schedule. Request the current syllabus, fee and start date."
+    }
+  },
+  "/education/edinburgh-whisky-academy/": {
+    "type": "ItemPage",
+    "image": "/edu-whisky.png",
+    "id": "ewa",
+    "stage": "education",
+    "related": [
+      "isg",
+      "gs"
+    ],
+    "ka": {
+      "label": "Edinburgh Whisky Academy",
+      "title": "Edinburgh Whisky Academy — ვისკის კურსი თბილისში | OenoHub.ge",
+      "description": "Edinburgh Whisky Academy-ის (EWA) პროგრამა თბილისში ვისკის წარმოებას, შოტლანდიის რეგიონებს, დეგუსტაციასა და სერტიფიცირებას მოიცავს.",
+      "topic": "ვისკის კურსი თბილისში",
+      "lead": "OenoHub-ის ვისკის სასწავლო პროგრამა განკუთვნილია ბარის თანამშრომლებისთვის, სასმელების ინდუსტრიის პროფესიონალებისა და ვისკის მოყვარულებისთვის. სწავლება მოიცავს წარმოების პროცესს, ტერმინოლოგიასა და სხვადასხვა სტილის შეფასებას.",
+      "question": "რა განსხვავებაა თეორიულ და პრაქტიკულ ნაწილებს შორის?",
+      "answer": "თეორიულ ნაწილში გაეცნობით შოტლანდიური ვისკის რეგიონებსა და ტექნოლოგიას. პრაქტიკული დეგუსტაციისას შეადარებთ არომატებსა და გემოს და ისწავლით დაკვირვების აღწერას. კონკრეტული ჯგუფის შეფასების ფორმატი ჩარიცხვამდე გადაამოწმეთ.",
+      "prepare": "მიუთითეთ თქვენი გამოცდილება და სასწავლო მიზანი. მოითხოვეთ პროგრამის ხანგრძლივობა, განრიგი, საფასური და სერტიფიცირების პირობები."
+    },
+    "en": {
+      "label": "Edinburgh Whisky Academy",
+      "title": "Edinburgh Whisky Academy — Whisky course in Tbilisi | OenoHub.ge",
+      "description": "Discover Edinburgh Whisky Academy (EWA) training in Tbilisi covering Scotch whisky production, regions, guided tasting and certification.",
+      "topic": "Whisky course in Tbilisi",
+      "lead": "OenoHub offers whisky education for bar staff, drinks professionals and enthusiasts. The programme covers production methods, whisky terminology and the assessment of different styles.",
+      "question": "How do theory and practical tasting differ?",
+      "answer": "Theory introduces the regions and production methods of Scotch whisky. Guided tasting develops the ability to compare aromas and flavours and describe your observations. Check the assessment format for the group you plan to join.",
+      "prepare": "Describe your background and learning goals. Ask for the duration, schedule, fee and certification requirements."
+    }
+  }
+}

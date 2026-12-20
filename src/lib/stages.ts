@@ -26,7 +26,7 @@ export const stages = [
   { id: 'bottling', companies: ['vidrala', 'portugaliacork', 'agglotap'], title: { ka: 'ჩამოსხმა', en: 'Bottling' },
     brands: packaging, x: 35, y: 65 },
   { id: 'distribution', companies: ['primelogistics', 'winehub', 'gs'], title: { ka: 'დისტრიბუცია', en: 'Distribution' },
-    brands: ['primelogistics', 'winehub', 'gs'], x: 73, y: 69 },
+    brands: ['primelogistics', 'winelens', 'winehub', 'gs'], x: 73, y: 69 },
 ] as const satisfies readonly Stage[]
 
 export const companiesFor = (stage: Stage) =>
@@ -46,7 +46,7 @@ export const brandNames: Record<BrandId, string> = {
   aeb: makers.aeb.name, dorsan: makers.dorsan.name, estal: makers.estal.name,
   vineai: 'VineAI', agroai: 'AgroAI', oeno: 'Oeno.ge', filtrox: 'FILTROX',
   winelens: 'WineLens', vidrala: 'Vidrala', portugaliacork: 'Portugalia Cork',
-  agglotap: 'Agglotap', primelogistics: 'Prime Logistics', winehub: 'Wine Hub', gs: 'GS Consulting',
+  agglotap: 'AggloTap', primelogistics: 'Prime Logistics', winehub: 'Wine Hub', gs: 'Global Spirits Consulting',
 }
 
 export const stageLabels = {

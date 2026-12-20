@@ -83,9 +83,10 @@ async function render(browser) {
   try {
     const page = await browser.newPage({ reducedMotion: 'reduce' })
     const failures = []
-    page.on('pageerror', e => failures.push(e.message))
+    page.on('pageerror', e => { failures.push(e.message); console.error(page.url(), e.message) })
     const docs = []
     for (const route of routes) {
+      console.log('[prerender]', route.path)
       await page.goto(base + route.path, { waitUntil: 'domcontentloaded' })
       await page.waitForSelector('main h1')
       await page.waitForSelector('#site-schema', { state: 'attached' })
@@ -100,7 +101,7 @@ async function render(browser) {
         hint.fetchPriority = 'high'
         document.head.querySelector('meta[name=viewport]').after(hint)
       }, route.image)
-      docs.push(await page.content())
+      docs.push((await page.content()).replace(/^[ \t]+$/gm, ''))
     }
     return docs
   } finally {

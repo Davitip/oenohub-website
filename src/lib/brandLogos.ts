@@ -12,6 +12,6 @@ export const brands: Brand[] = [
   makers.portugaliacork,
   makers.agglotap,
   { name: 'Prime Logistics', logo: companyMarks.primelogistics, href: 'https://primelogistics.ge' },
-  { name: 'GS Consulting', logo: companyMarks.gs },
+  { name: 'Global Spirits Consulting', logo: companyMarks.gs, href: 'https://gs.consulting/' },
   { name: 'Wine Hub', logo: companyMarks.winehub, href: 'https://www.facebook.com/winehub.ge' },
 ]

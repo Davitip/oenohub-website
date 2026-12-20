@@ -44,13 +44,13 @@ export const en: Dictionary = {
           'Exclusive distributor of small and medium wineries — wine and spirits.',
       },
       winelens: {
-        description: 'A digital analytics and management platform for winemakers.',
+        description: 'Wine storage and order processing in Tbilisi and Batumi.',
       },
       vineai: {
-        description: 'An AI assistant for viticulture: monitoring, diagnostics, 21 modules.',
+        description: 'Vineyard satellite maps, leaf scans and disease risk forecasts.',
       },
       agroai: {
-        description: 'An agro-AI platform for the whole of agriculture.',
+        description: 'Field mapping, weather monitoring and irrigation planning.',
       },
       estal: { description: 'Glass bottles for still and sparkling wine.' },
       dorsan: { description: 'Filter sheets and filtration media for winemaking.' },
@@ -71,10 +71,10 @@ export const en: Dictionary = {
         description: 'Filtration systems for the wine and beverage industry.',
       },
       primelogistics: {
-        description: 'Logistics, a 200 m² warehouse, 3PL services.',
+        description: 'Pallet transport for wine, beer and spirits.',
       },
       gs: {
-        description: 'Strategy and consulting for the wine and agro business.',
+        description: 'Distillery design, spirits development, quality control and export strategy.',
       },
     },
   },
@@ -512,7 +512,7 @@ export const en: Dictionary = {
         { title: 'Our beginnings', text: 'Wine Hub started by distributing wines from small and medium-sized wineries. WineLens and Oeno.ge joined next, followed by VineAI and AgroAI.' },
         { title: 'Bottles and closures', text: 'Glass from Vidrala, agglomerated corks from Agglotap and natural corks from Portugalia Cork gave winemakers more options at bottling time.' },
         { title: 'Filtration and quality', text: 'Our partnership with Swiss manufacturer FILTROX added filtration systems for wine and other beverages.' },
-        { title: 'Logistics and consulting', text: 'Prime Logistics brought 200 m² of warehouse space to the network. GS Consulting joined to help businesses plan distribution and manage growth.' },
+        { title: 'Logistics and consulting', text: 'Prime Logistics transports beverages by pallet. Global Spirits Consulting advises distilleries on production and exports.' },
         { title: 'International education', text: 'We became the official franchise holder for the International Sommelier Guild and Edinburgh Whisky Academy in the Caucasus. We now offer both programs in Tbilisi.' },
       ],
     },

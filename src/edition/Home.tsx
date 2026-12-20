@@ -2,6 +2,7 @@ import {ArrowUpRight,ArrowRight} from 'lucide-react'
 import {Seal} from './Emblems'
 import {Link,Go,Film,useCopy} from './ui'
 import {stages} from '@/lib/stages'
+import {byId} from '@/seo/directory'
 import {makers,institutes} from '@/lib/partners'
 export function Home(){
  const {lang,t}=useCopy()
@@ -23,7 +24,7 @@ export function Home(){
   <section id="partners" className="wrap section partners">
     <div className="sectionTitle"><h2>{t('საერთაშორისო პარტნიორები','International partners')}</h2><Link className="textlink" to="/ecosystem">{t('ყველა ბრენდი','All brands')}<ArrowRight/></Link></div>
     <div className="makerline">
-      {Object.values(makers).map(m=><a key={m.name} href={m.href} target="_blank" rel="noreferrer"><img src={m.logo} alt={m.name}/><span>{m.country[lang]}</span></a>)}
+      {Object.entries(makers).map(([id,m])=><Link key={id} to={byId(id).path}><img src={m.logo} alt={m.name}/><span>{m.country[lang]}</span></Link>)}
     </div>
   </section>
   <section id="academies" className="dispatch" aria-label={t('ტექნოლოგიები და განათლება','Technology and education')}>

@@ -1,6 +1,7 @@
 import { useState,type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { ArrowRight,ArrowUpRight,ChevronDown } from 'lucide-react'
+import {byId,profiles} from '@/seo/directory'
 import {stages} from '@/lib/stages'
 import {institutes} from '@/lib/partners'
 import { companyMarks } from '@/lib/companyMarks'
@@ -19,6 +20,7 @@ function Platform({item}:{item:typeof platforms[number]}){
    <h2><img src={companyMarks[id]} alt=""/>{name}<em>.ge</em></h2>
    <p>{item.body[lang]}</p>
    <a href={item.destination[lang]} className="go" target="_blank" rel="noreferrer">{t('გახსენით ','Visit ')}{name}.ge<ArrowUpRight/></a>
+   <Link to={byId(id).path} className="business-link">{name} · {byId(id)[lang].topic}<ArrowRight/></Link>
   </div>
   <div className="galleries">
    <figure><div className="featurephoto" key={shot.photo}>
@@ -44,18 +46,19 @@ export function Farm(){
  </>
 }
 export function School(){
- const {d,t}=useCopy()
+ const {d,t,lang}=useCopy()
  const school=d.education
  return <>
   <Lead title={t('ღვინო და ვისკი','Wine & whisky')} topic={t('საერთაშორისო განათლება','International education')} links={['isg','ewa'].map((id,i)=>['/education#'+id,i===0?school.hero.primary:school.hero.secondary])}/>
   <div className="wrap">{(['isg','ewa'] as const).map(id=><section id={id} className="split course" key={id}>
    <div className="coursepic"><img src={id==='isg'?'/edu-sommelier.png':'/edu-whisky.png'} alt={school[id].imageAlt}/></div>
    <div className="featuretext">
-    <img className="academy" src={institutes[id].logo} alt=""/>
+    <img className="academy" src={institutes[id].logo} alt={institutes[id].name}/>
     <h2>{institutes[id].name}</h2><p>{school[id].lead}</p>
     {school[id].programs.map(p=><details key={p.title}><summary>{p.title}<ChevronDown/></summary><p>{p.desc}</p></details>)}
     <details><summary>{t('პრაქტიკა და სერტიფიკატი','Practice and certification')}<ChevronDown/></summary>{school[id].checklist.map(a=><p key={a}>{a}</p>)}</details>
     <Go to={'/contact?stage=education&course='+id}>{t('პროგრამის მოთხოვნა','Request programme')}</Go>
+    <Link to={byId(id).path} className="business-link">{id.toUpperCase()} · {byId(id)[lang].topic}<ArrowRight/></Link>
    </div>
   </section>)}
   <section className="section steps"><h2>{t('როგორ ჩავეწერო?','How do I enrol?')}</h2><div>{school.steps.items.map((s,i)=><article key={s.title}><small>0{i+1}</small><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div></section>
@@ -76,13 +79,14 @@ export function Contact(){
  const [params]=useSearchParams()
  const f=d.contact.form
  const topics=[...stages.map(s=>[s.id,s.title[lang]]),...f.topics.map((x,i)=>[['general','tech','packaging','logistics','education','partner'][i],x.split(' (')[0]]),['isg',institutes.isg.name],['ewa',institutes.ewa.name]]
+ const business=profiles.find(p=>p.id===params.get('business'))
  const target=params.get('course')||params.get('stage')||''
  function prepare(e:FormEvent<HTMLFormElement>){
   e.preventDefault()
   const data=new FormData(e.currentTarget)
   const label=topics.find(a=>a[0]===data.get('area'))?.[1]
   const body=[data.get('message'),' ',data.get('name'),data.get('email'),data.get('phone')].join('\n')
-  window.location.href='mailto:info@oenohub.ge?subject='+encodeURIComponent('OenoHub · '+label)+'&body='+encodeURIComponent(body)
+  window.location.href='mailto:info@oenohub.ge?subject='+encodeURIComponent(['OenoHub',business?.[lang].label,label].filter(Boolean).join(' · '))+'&body='+encodeURIComponent(body)
  }
  return <div className="wrap">
   <section className="enquiry">
@@ -90,7 +94,7 @@ export function Contact(){
    <a href="mailto:info@oenohub.ge">info@oenohub.ge <ArrowUpRight/></a>
    {['+995 510 10 20 90','+995 577 14 14 87'].map(n=><div className="phone" key={n}><a href={'tel:'+n.replaceAll(' ','')}>{n}</a><a href={'https://wa.me/'+n.replace(/\D/g,'')} rel="noreferrer" target="_blank">WhatsApp <ArrowUpRight size={16}/></a></div>)}
    <p>{d.footer.city}<br/>{d.contact.direct.hoursValue}</p></div>
-   <form onSubmit={prepare} id="write"><label>{f.topic}<select name="area" defaultValue={target} required>
+   <form onSubmit={prepare} id="write">{business&&<strong>{business[lang].label}</strong>}<label>{f.topic}<select name="area" defaultValue={target} required>
     <option value="">{f.topicPh}</option>{topics.map(([id,text])=><option value={id} key={id}>{text}</option>)}
    </select></label>
    <label>{f.name}<input required name="name" autoComplete="name" pattern=".*\S.*" maxLength={100}/></label>

@@ -4,7 +4,9 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const pages = JSON.parse(readFileSync(join(root, 'src/seo/pages.json'), 'utf8'))
+const readData = name => JSON.parse(readFileSync(join(root, 'src/seo', name), 'utf8'))
+export const profiles = readData('profiles.json')
+const pages = {...readData('pages.json'), ...profiles}
 const origin = 'https://oenohub.ge'
 export const routes = Object.entries(pages).flatMap(([path, page]) => {
   const alternates = { ka: origin + path, en: origin + '/en' + path, 'x-default': origin + path }

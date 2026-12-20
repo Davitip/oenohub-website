@@ -1,6 +1,7 @@
 import {useSearchParams} from 'react-router'
 import {Search,X,ArrowUpRight,ArrowRight} from 'lucide-react'
 import {stages,allListings,brandsFor,brandNames} from '@/lib/stages'
+import {byId} from '@/seo/directory'
 import {makers} from '@/lib/partners'
 import {isProposedMark} from '@/lib/companyMarks'
 import {useCopy,Link,Go} from './ui'
@@ -18,8 +19,8 @@ export function Catalog(){
  const index=stages.findIndex(s=>s.id===params.get('stage'))
  const selected=stages[index]
  const entries=selected?brandsFor(selected):allListings
- const hints=[t('დააკვირდით ვაზის ზრდას, ამინდსა და დაავადებების რისკს.','Follow vine growth, weather and disease risks.'),t('ენოლოგიური პროდუქტები, ფილტრაცია, ანალიტიკა და შეფუთვა მარნისთვის.','Oenology, filtration, analytics and packaging for your cellar.'),t('შეარჩიეთ მინის ბოთლი და თქვენი ღვინისთვის შესაფერისი საცობი.','Choose a glass bottle and closure for your wine.'),t('იპოვეთ პარტნიორი შენახვის, ტრანსპორტირებისა და გაყიდვებისთვის.','Find partners for storage, logistics and sales.')]
- const data=entries.filter(({id,name})=>[brandNames[id],name,d.companies.items[id].description,id,...stages.filter(s=>s.brands.some(b=>b===id)).flatMap(s=>[s.title.ka,s.title.en])].join(' ').toLowerCase().includes(term.trim().toLowerCase().replace(/ბოთლი$/, 'ბოთლ')))
+ const hints=[t('დააკვირდით ვაზის ზრდას, ამინდსა და დაავადებების რისკს.','Follow vine growth, weather and disease risks.'),t('ენოლოგიური პროდუქტები, ფილტრაცია, შეფუთვა და ღვინის შენახვა მარნებისთვის.','Oenology, filtration, packaging and storage for your wines.'),t('შეარჩიეთ მინის ბოთლი და თქვენი ღვინისთვის შესაფერისი საცობი.','Choose a glass bottle and closure for your wine.'),t('იპოვეთ პარტნიორი შენახვის, ტრანსპორტირებისა და გაყიდვებისთვის.','Find partners for storage, logistics and sales.')]
+ const data=entries.filter(({id,name})=>[brandNames[id],name,d.companies.items[id].description,id,byId(id).ka.topic,byId(id).en.topic,byId(id).ka.description,byId(id).en.description,id==='gs'?'GS Consulting GSC ჯი ეს კონსალტინგი':'',...stages.filter(s=>s.brands.some(b=>b===id)).flatMap(s=>[s.title.ka,s.title.en])].join(' ').toLowerCase().includes(term.trim().toLowerCase().replace(/ბოთლი$/, 'ბოთლ')))
  function pick(id:string){
    const next=new URLSearchParams(params)
    next.delete('q')
@@ -48,10 +49,11 @@ export function Catalog(){
     const maker=makers[id as keyof typeof makers]
     return <article key={id}>
       <a className="brandCard" href={url} target="_blank" rel="noreferrer">
-        <div className="mark"><img src={logo} alt=""/><ArrowUpRight aria-hidden/></div>
+        <div className="mark"><img src={logo} alt={brandNames[id]}/><ArrowUpRight aria-hidden/></div>
         <h2>{brandNames[id]} {maker&&<small>{maker.country[lang]}</small>}</h2><p>{d.companies.items[id].description}</p>
         {isProposedMark(logo)&&<small>{t('ლოგოს ვარიანტი','Proposed logo')}</small>}
       </a>
+      <Link className="business-link" to={byId(id).path} aria={brandNames[id]+' · '+byId(id)[lang].topic}>{t('დეტალები','Details')}<ArrowRight/></Link>
       {(id==='vineai'||id==='agroai')&&<Link to={'/smart-farming#'+id} className="textlink">{t('ფუნქციების ნახვა','See features')}<ArrowRight/></Link>}
     </article>
    })}</div>

@@ -4,6 +4,8 @@ import { useLang } from '@/i18n/LanguageContext'
 import { updateHead } from '@/seo/updateHead'
 import { Head, Foot } from '@/edition/ui'
 import { Home } from '@/edition/Home'
+import { profiles } from '@/seo/directory'
+import { Business } from '@/edition/Profile'
 import { Catalog } from '@/edition/Catalog'
 import { Farm, School, About, Contact } from '@/edition/Inside'
 
@@ -35,6 +37,9 @@ export default function App() {
         <Routes>
           {['','/en'].flatMap(prefix => pages.map(([path, Page]) =>
             <Route key={prefix + path} path={prefix + path} element={<Page />} />
+          ))}
+          {['','/en'].flatMap(prefix => profiles.map(item =>
+            <Route key={prefix + item.path} path={prefix + item.path} element={<Business item={item} />} />
           ))}
         </Routes>
       </main>

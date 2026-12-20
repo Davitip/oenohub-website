@@ -72,4 +72,196 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/contact/"/>
   </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/vineai/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/vineai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/vineai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/vineai/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/vineai/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/vineai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/vineai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/vineai/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/agroai/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/agroai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/agroai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/agroai/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/agroai/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/agroai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/agroai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/agroai/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/oeno/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/oeno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/oeno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/oeno/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/oeno/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/oeno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/oeno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/oeno/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/aeb-group/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/aeb-group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/aeb-group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/aeb-group/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/aeb-group/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/aeb-group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/aeb-group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/aeb-group/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/filtrox/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/filtrox/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/filtrox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/filtrox/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/filtrox/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/filtrox/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/filtrox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/filtrox/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/dorsan-filtration/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/dorsan-filtration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/dorsan-filtration/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/dorsan-filtration/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/dorsan-filtration/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/dorsan-filtration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/dorsan-filtration/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/dorsan-filtration/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/vidrala/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/vidrala/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/vidrala/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/vidrala/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/vidrala/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/vidrala/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/vidrala/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/vidrala/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/estal/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/estal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/estal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/estal/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/estal/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/estal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/estal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/estal/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/portugalia-cork/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/portugalia-cork/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/portugalia-cork/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/portugalia-cork/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/portugalia-cork/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/portugalia-cork/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/portugalia-cork/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/portugalia-cork/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/agglotap/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/agglotap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/agglotap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/agglotap/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/agglotap/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/agglotap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/agglotap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/agglotap/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/winelens/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/winelens/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/winelens/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/winelens/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/winelens/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/winelens/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/winelens/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/winelens/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/prime-logistics/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/prime-logistics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/prime-logistics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/prime-logistics/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/prime-logistics/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/prime-logistics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/prime-logistics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/prime-logistics/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/wine-hub/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/wine-hub/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/wine-hub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/wine-hub/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/wine-hub/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/wine-hub/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/wine-hub/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/wine-hub/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/ecosystem/global-spirits-consulting/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/global-spirits-consulting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/global-spirits-consulting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/global-spirits-consulting/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/ecosystem/global-spirits-consulting/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/global-spirits-consulting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/global-spirits-consulting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/ecosystem/global-spirits-consulting/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/education/international-sommelier-guild/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/education/international-sommelier-guild/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/education/international-sommelier-guild/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/education/international-sommelier-guild/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/education/international-sommelier-guild/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/education/international-sommelier-guild/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/education/international-sommelier-guild/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/education/international-sommelier-guild/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/education/edinburgh-whisky-academy/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/education/edinburgh-whisky-academy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/education/edinburgh-whisky-academy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/education/edinburgh-whisky-academy/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/education/edinburgh-whisky-academy/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/education/edinburgh-whisky-academy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/education/edinburgh-whisky-academy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/education/edinburgh-whisky-academy/"/>
+  </url>
 </urlset>

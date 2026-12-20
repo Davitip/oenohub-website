@@ -26,7 +26,7 @@ The selected OenoHub identity is option 03. The default header, footer, icon, so
 | Oeno | [Organisation logo](https://oeno.ge/oeno-logo-org.png) | oeno.png |
 | Prime Logistics | [Header symbol](https://www.primelogistics.ge/img/mark.svg) | primelogistics.svg |
 | Wine Hub | Proposed design. [Georgian Wines Hub artwork](https://www.winelens.ge/static/winelens-v28/media/images/georgian-wines-hub-official.jpg) is listed on WineLens. The Facebook link there differs from OenoHub's Wine Hub listing. Verify the identity before substituting. | winehub-proposal.svg |
-| GS Consulting | Proposed design. The [linked company](https://gsconsulting.ge) shows different services. The [GS mark](https://gsconsulting.ge/icon.svg?v=3) is kept out of the directory pending confirmation. | gs-proposal.svg |
+| Global Spirits Consulting (GSC) | [Company website](https://gs.consulting/) and [official logo](https://gs.consulting/static/logo.png) | global-spirits-consulting.png |
 
 ## Smart farming
 

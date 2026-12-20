@@ -34,7 +34,7 @@ export function Head(){
  return <header><div className="wrap top"><Brand/>
  <nav aria-label={d.nav.mainNavAria} id="menu" data-open={open}>
  {[['/',d.nav.home],['/ecosystem',t('ბრენდები','Brands')],['/smart-farming',d.nav.technology],['/education',d.nav.education],['/about',d.nav.about]].map(([path,label])=>
- <NavLink key={path} to={localizedPath(path,lang)} end onClick={()=>toggle(false)}>{label}</NavLink>)}
+ <NavLink key={path} to={localizedPath(path,lang)} end={path==='/'} onClick={()=>toggle(false)}>{label}</NavLink>)}
  <Link className="mobile-entry" to="/contact">{d.nav.contact} <ArrowUpRight/></Link>
  </nav><div className="top-end">
  <RouteLink className="lang" to={flip} title={d.nav.switchLangAria}><span data-current={lang==='ka'}>KA</span><i/><span data-current={lang==='en'}>EN</span></RouteLink>
