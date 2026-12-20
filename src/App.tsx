@@ -1,32 +1,44 @@
-import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router'
-import Layout from '@/components/Layout'
-import Home from '@/pages/Home'
+import { useLayoutEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router'
+import { useLang } from '@/i18n/LanguageContext'
+import { updateHead } from '@/seo/updateHead'
+import { Head, Foot } from '@/edition/ui'
+import { Home } from '@/edition/Home'
+import { Catalog } from '@/edition/Catalog'
+import { Farm, School, About, Contact } from '@/edition/Inside'
 
-const About = lazy(() => import('@/pages/About'))
-const Contact = lazy(() => import('@/pages/Contact'))
-const Ecosystem = lazy(() => import('@/pages/Ecosystem'))
-const Education = lazy(() => import('@/pages/Education'))
+const pages = [
+  ['/', Home],
+  ['/ecosystem', Catalog],
+  ['/smart-farming', Farm],
+  ['/education', School],
+  ['/about', About],
+  ['/contact', Contact],
+] as const
 
 export default function App() {
+  const { lang } = useLang()
+  const { hash, pathname } = useLocation()
+  useLayoutEffect(() => updateHead(pathname, lang), [pathname, lang])
+  // A search query update must not move the page or interrupt typing.
+  useLayoutEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      target.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' })
+    } else window.scrollTo({top: 0, behavior: 'instant'})
+  }, [pathname, hash])
   return (
-    <Layout>
-      <Suspense fallback={null}>
+    <div id="top">
+      <Head />
+      <main key={pathname}>
         <Routes>
-          {/* Georgian (default) */}
-          <Route path="/" element={<Home />} />
-          <Route path="/ecosystem" element={<Ecosystem />} />
-          <Route path="/education" element={<Education />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* English mirror under the /en prefix (same pages; language comes from the URL) */}
-          <Route path="/en" element={<Home />} />
-          <Route path="/en/ecosystem" element={<Ecosystem />} />
-          <Route path="/en/education" element={<Education />} />
-          <Route path="/en/about" element={<About />} />
-          <Route path="/en/contact" element={<Contact />} />
+          {['','/en'].flatMap(prefix => pages.map(([path, Page]) =>
+            <Route key={prefix + path} path={prefix + path} element={<Page />} />
+          ))}
         </Routes>
-      </Suspense>
-    </Layout>
+      </main>
+      <Foot />
+    </div>
   )
 }

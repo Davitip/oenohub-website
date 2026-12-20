@@ -3,6 +3,7 @@ import type { Dictionary } from './LanguageContext'
 /** English dictionary — mirrors ka.ts exactly. */
 export const en: Dictionary = {
   nav: {
+    technology: 'Technology',
     home: 'Home',
     ecosystem: 'Ecosystem',
     education: 'Education',
@@ -51,6 +52,9 @@ export const en: Dictionary = {
       agroai: {
         description: 'An agro-AI platform for the whole of agriculture.',
       },
+      estal: { description: 'Glass bottles for still and sparkling wine.' },
+      dorsan: { description: 'Filter sheets and filtration media for winemaking.' },
+      aeb: { description: 'Yeasts, enzymes and other oenology products for winemakers.' },
       oeno: {
         description: 'A digital oenology platform and product catalogue.',
       },
@@ -159,9 +163,9 @@ export const en: Dictionary = {
     film: {
       watch: 'Watch film',
       eyebrow: '— The ecosystem in motion —',
-      heading: 'From Vineyard to Shelf',
-      sub: '12 seconds of the full journey: from harvest through technology, bottling and logistics — to the final product on the shelf.',
-      videoAria: 'Brand film: from vineyard to the final product',
+      heading: 'From vine to glass',
+      sub: 'A 21-second film with music and English subtitles showing the harvest, bottling and wine tasting.',
+      videoAria: 'OenoHub film, From vine to glass',
     },
     partners: {
       eyebrow: '— European partners —',

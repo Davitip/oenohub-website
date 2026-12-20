@@ -1,7 +1,7 @@
 {
   "/": {
     "type": "WebPage",
-    "image": "/winery.webp",
+    "image": "/saperavi.png",
     "ka": {
       "label": "მთავარი",
       "title": "მევენახეობა და მეღვინეობა საქართველოში | OenoHub.ge",
@@ -15,21 +15,35 @@
   },
   "/ecosystem/": {
     "type": "CollectionPage",
-    "image": "/winery.webp",
+    "image": "/saperavi.webp",
     "ka": {
-      "label": "კომპანიები",
+      "label": "ბრენდები",
       "title": "ღვინის წარმოება, შეფუთვა და დისტრიბუცია | OenoHub.ge",
       "description": "მოძებნე კომპანია ან მომსახურება. შეარჩიე ღვინის ფილტრაციის სისტემები, მინის ბოთლები, საცობები, ვენახის მონიტორინგი და ლოგისტიკა."
     },
     "en": {
-      "label": "Companies",
+      "label": "Brands",
       "title": "Winery Suppliers and Wine Distribution | OenoHub.ge",
-      "description": "Search 11 companies in Georgia by name or service. Find vineyard monitoring, wine filtration systems, glass bottles, cork closures and logistics."
+      "description": "Search companies and brands serving Georgian wineries. Find vineyard monitoring, wine filtration, glass bottles, cork closures and logistics."
+    }
+  },
+  "/smart-farming/": {
+    "type": "WebPage",
+    "image": "/grow/vineyard.webp",
+    "ka": {
+      "label": "ჭკვიანი მეურნეობა",
+      "title": "VineAI და AgroAI | ვენახისა და მეურნეობის მართვა | OenoHub.ge",
+      "description": "გაიცანი VineAI და AgroAI. ნახე ვენახის სატელიტური რუკა, ვაზის დაავადებების რისკის შეფასება და სხვადასხვა კულტურისთვის მორწყვისა და სამუშაოების დაგეგმვის მაგალითები."
+    },
+    "en": {
+      "label": "Smart farming",
+      "title": "VineAI and AgroAI | Vineyard and farm management | OenoHub.ge",
+      "description": "Explore VineAI and AgroAI for Georgian vineyards, orchards and farms. See satellite mapping, vine health checks and examples of irrigation and field planning."
     }
   },
   "/education/": {
     "type": "CollectionPage",
-    "image": "/academy.webp",
+    "image": "/edu-sommelier.png",
     "ka": {
       "label": "განათლება",
       "title": "სომელიესა და ვისკის კურსები თბილისში | OenoHub.ge",
@@ -43,7 +57,7 @@
   },
   "/about/": {
     "type": "AboutPage",
-    "image": "/heritage.webp",
+    "image": "/estate.webp",
     "ka": {
       "label": "ჩვენ შესახებ",
       "title": "OenoHub.ge-ის ისტორია და ღვინის ინდუსტრიის პარტნიორები",
@@ -57,7 +71,7 @@
   },
   "/contact/": {
     "type": "ContactPage",
-    "image": "/tbilisi.webp",
+    "image": "/logos/classic.svg",
     "ka": {
       "label": "კონტაქტი",
       "title": "კონტაქტი და სამუშაო საათები თბილისში | OenoHub.ge",

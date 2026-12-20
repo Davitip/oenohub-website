@@ -1,0 +1,30 @@
+{
+  "ge-tea-woman": {
+    "title": "Georgian Woman in a Tea Farm",
+    "artist": "Giorgi Abdaladze",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Georgian_Woman_in_a_Tea_Farm.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ge-hazelnut": {
+    "title": "Hazelnut plantation in Guria",
+    "artist": "M.",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hazelnut_plantation_in_Guria.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ge-orchard": {
+    "title": "Vil. Nikortsminda apple orchard - panoramio",
+    "artist": "G.N.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vil._Nikortsminda_apple_orchard_-_panoramio.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "ge-mandarin": {
+    "title": "Citrus reticulata Common Mandarin მანდარინი",
+    "artist": "Lazaregagnidze",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_Common_Mandarin_%E1%83%9B%E1%83%90%E1%83%9C%E1%83%93%E1%83%90%E1%83%A0%E1%83%98%E1%83%9C%E1%83%98.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+}
