@@ -52,6 +52,7 @@ export function Business({item}:{item:Profile}){
           : <a className="textlink" href={reference.url} target="_blank" rel="noreferrer">{reference.label}<ArrowUpRight/></a>}
       </div>
     </section>}
+    {reference&&<div className="wrap"><Link className="textlink guide-jump" to="/guides">{t('მარნის გზამკვლევი და კალკულატორი','Winery guide and calculator')}<ArrowRight/></Link></div>}
     <nav className="wrap profile-next" aria-label={t('დაკავშირებული გვერდები','Related pages')}>
       {related.map(key=>{const other=byId(key)
         return <Link key={key} to={other.path}><div><strong>{other[lang].label}</strong><span>{other[lang].topic}</span></div><ArrowRight/></Link>

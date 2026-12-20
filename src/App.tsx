@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router'
 import { useLang } from '@/i18n/LanguageContext'
 import { updateHead } from '@/seo/updateHead'
 import { Head, Foot } from '@/edition/ui'
+import { Guide } from '@/edition/Guide'
 import { Home } from '@/edition/Home'
 import { profiles } from '@/seo/directory'
 import { Business } from '@/edition/Profile'
@@ -11,6 +12,7 @@ import { Farm, School, About, Contact } from '@/edition/Inside'
 
 const pages = [
   ['/', Home],
+  ['/guides', Guide],
   ['/ecosystem', Catalog],
   ['/smart-farming', Farm],
   ['/education', School],

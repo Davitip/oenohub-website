@@ -82,5 +82,19 @@
       "title": "Contact OenoHub.ge in Tbilisi, Georgia | Office Hours",
       "description": "Contact the OenoHub.ge team in Tbilisi by phone, WhatsApp or email for help with winemaking, packaging, logistics or training. See our office hours."
     }
+  },
+  "/guides/": {
+    "type": "WebPage",
+    "image": "/corks.webp",
+    "ka": {
+      "label": "მარნის გზამკვლევი",
+      "title": "მარნის გზამკვლევი და ბოთლების კალკულატორი | OenoHub.ge",
+      "description": "გამოთვალეთ რამდენი ბოთლი და ყუთი გჭირდებათ ღვინის ჩამოსასხმელად. შეარჩიეთ პარტნიორები ვენახის მოვლისთვის, ფილტრაციისთვის, შეფუთვისა და დისტრიბუციისთვის."
+    },
+    "en": {
+      "label": "Winery guide",
+      "title": "Winery Guide and Wine Bottle Calculator | OenoHub.ge",
+      "description": "Calculate bottles, full cases and leftover wine for a batch. Find partners in Georgia for vineyard work, filtration, bottling, storage and distribution."
+    }
   }
 }

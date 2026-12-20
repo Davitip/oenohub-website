@@ -40,5 +40,8 @@ export function Home(){
       <p>{item.sub}</p><div className="twoLinks">{item.kids.map(([id,name])=><Link to={item.to+'#'+id} key={id}>{item.to==='/education'&&<img src={institutes[id as 'isg'|'ewa'].logo} alt=""/>}<span>{name}</span><ArrowUpRight size={18}/></Link>)}</div>
     </article>)}</div>
   </section>
+  <section className="wrap section guide-teaser"><h2>{t('რამდენი ბოთლი და ყუთი დაგჭირდებათ ღვინის ჩამოსასხმელად?', 'How many bottles and cases will your batch fill?')}</h2>
+    <Go to="/guides">{t('მარნის გზამკვლევი','Winery guide')}</Go>
+  </section>
  </>
 }

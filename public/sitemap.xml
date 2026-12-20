@@ -73,6 +73,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/contact/"/>
   </url>
   <url>
+    <loc>https://oenohub.ge/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/guides/"/>
+  </url>
+  <url>
+    <loc>https://oenohub.ge/en/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oenohub.ge/guides/"/>
+  </url>
+  <url>
     <loc>https://oenohub.ge/ecosystem/vineai/</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://oenohub.ge/ecosystem/vineai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oenohub.ge/en/ecosystem/vineai/"/>

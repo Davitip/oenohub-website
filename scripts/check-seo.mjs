@@ -71,3 +71,11 @@ for (const prefix of ['', '/en']) {
     if(q.acceptedAnswer.citation)assert(body.includes('href="'+q.acceptedAnswer.citation.replaceAll('&','&amp;')+'"'),url)
   }
 }
+
+for (const prefix of ['', '/en']) {
+  const guide = readFileSync(join('dist',prefix,'guides/index.html'),'utf8').split('<body')[1]
+  const links = new Set([...guide.matchAll(/href="([^"]*\/ecosystem\/[^"/]+\/)"/g)].map(m=>m[1]))
+  const brands=routes.filter(r=>r.path.startsWith(prefix+'/ecosystem/') && r.path!==prefix+'/ecosystem/')
+  assert.deepEqual(links, new Set(brands.map(r=>r.path)))
+  assert(guide.includes('class="batch-results"'))
+}
