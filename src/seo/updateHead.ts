@@ -2,7 +2,7 @@ import type { Lang } from '@/i18n/LanguageContext'
 import { localizedPath } from '@/i18n/localePath'
 import sections from './pages.json'
 import profilesJson from './profiles.json'
-import { answerFor } from './answers'
+import { answerFor, fieldGuideFor } from './answers'
 import { byId, profiles, entity, entityId, network } from './directory'
 import { allListings } from '@/lib/stages'
 import { makers } from '@/lib/partners'
@@ -89,6 +89,7 @@ export function updateHead(pathname: string, lang: Lang) {
       { '@type': 'ListItem', position: profile ? 3 : 2, name: label, item: url },
     ],
   }
+  const guide = profile ? fieldGuideFor(profile.id,lang) : null
   const reference = profile ? answerFor(profile.id,lang) : null
   const listing = path === '/about/' ? network
     : path === '/ecosystem/' ? allListings.map(b=>byId(b.id))
@@ -109,6 +110,7 @@ export function updateHead(pathname: string, lang: Lang) {
     '@type': page.type, '@id': url + '#webpage', url, name: title, description,
     inLanguage: lang, isPartOf: { '@id': website['@id'] },
     primaryImageOfPage: { '@type': 'ImageObject', url: origin + page.image },
+    ...(guide ? {relatedLink:guide.url} : {}),
     ...(profile ? {mainEntity:{'@id':entityId(profile)}} : {}),
     ...(reference ? {hasPart:{
       '@type':'Question',name:reference.question,inLanguage:lang,

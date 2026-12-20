@@ -1,0 +1,102 @@
+{
+  "vineai": {
+    "ka": {
+      "title": "სად დავიწყო ვენახის შემოვლა NDVI რუკის მიხედვით?",
+      "url": "https://www.vineai.ge/guides/vineyard-scouting-ka.html"
+    },
+    "en": {
+      "title": "Where should I start a vineyard inspection with an NDVI map?",
+      "url": "https://www.vineai.ge/guides/vineyard-scouting-en.html"
+    }
+  },
+  "agroai": {
+    "ka": {
+      "title": "როგორ შევადარო ორი ნაკვეთის მორწყვის საჭიროება?",
+      "url": "https://www.agroai.ge/guides/irrigation-check-ka.html"
+    },
+    "en": {
+      "title": "How do I compare irrigation needs across two fields?",
+      "url": "https://www.agroai.ge/guides/irrigation-check-en.html"
+    }
+  },
+  "oeno": {
+    "ka": {
+      "title": "რა შევადარო ღვინის საფუარის შერჩევისას?",
+      "url": "https://oeno.ge/guides/wine-yeast-selection-ka.html"
+    },
+    "en": {
+      "title": "What should I compare when selecting a wine yeast?",
+      "url": "https://oeno.ge/guides/wine-yeast-selection-en.html"
+    }
+  },
+  "filtrox": {
+    "ka": {
+      "title": "რა განსხვავებაა FIBRAFIX AF 71-სა და AF 101-ს შორის?",
+      "url": "https://filtrox.ge/guides/af-sheet-comparison-ka.html"
+    },
+    "en": {
+      "title": "What is the difference between FIBRAFIX AF 71 and AF 101?",
+      "url": "https://filtrox.ge/guides/af-sheet-comparison-en.html"
+    }
+  },
+  "vidrala": {
+    "ka": {
+      "title": "როგორ შევარჩიო ღვინის ბოთლი ჩამოსხმის ხაზისთვის?",
+      "url": "https://www.vidrala.ge/guides/bottle-fit-ka.html"
+    },
+    "en": {
+      "title": "How do I choose a wine bottle that fits my bottling line?",
+      "url": "https://www.vidrala.ge/guides/bottle-fit-en.html"
+    }
+  },
+  "portugaliacork": {
+    "ka": {
+      "title": "რა ინფორმაცია სჭირდება ბუნებრივი საცობის მომწოდებელს?",
+      "url": "https://www.portugaliacork.ge/guides/natural-cork-fit-ka.html"
+    },
+    "en": {
+      "title": "What does a supplier need to recommend a natural cork?",
+      "url": "https://www.portugaliacork.ge/guides/natural-cork-fit-en.html"
+    }
+  },
+  "agglotap": {
+    "ka": {
+      "title": "როგორ მოვამზადო ცქრიალა ღვინის საცობის საცდელი პარტია?",
+      "url": "https://www.agglotap.ge/guides/sparkling-closure-trial-ka.html"
+    },
+    "en": {
+      "title": "How do I plan a sparkling wine closure trial?",
+      "url": "https://www.agglotap.ge/guides/sparkling-closure-trial-en.html"
+    }
+  },
+  "primelogistics": {
+    "ka": {
+      "title": "როგორ დავთვალო სასმლის ყუთები და პალეტები გადაზიდვისთვის?",
+      "url": "https://www.primelogistics.ge/guides/pallet-quote-ka.html"
+    },
+    "en": {
+      "title": "How do I count cases and pallets for a beverage shipment?",
+      "url": "https://www.primelogistics.ge/guides/pallet-quote-en.html"
+    }
+  },
+  "winelens": {
+    "ka": {
+      "title": "როგორ მოვამზადო ღვინის შერეული შეკვეთა საწყობისთვის?",
+      "url": "https://www.winelens.ge/guides/mixed-wine-orders-ka.html"
+    },
+    "en": {
+      "title": "How do I prepare a mixed wine order for a warehouse?",
+      "url": "https://www.winelens.ge/guides/mixed-wine-orders-en.html"
+    }
+  },
+  "gs": {
+    "ka": {
+      "title": "რა მოვამზადო დისტილერიის პროექტის პირველ კონსულტაციამდე?",
+      "url": "https://gs.consulting/guides/distillery-design-brief-ka.html"
+    },
+    "en": {
+      "title": "What should I prepare for a distillery design consultation?",
+      "url": "https://gs.consulting/guides/distillery-design-brief-en.html"
+    }
+  }
+}

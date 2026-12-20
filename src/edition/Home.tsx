@@ -2,7 +2,7 @@ import {ArrowUpRight,ArrowRight} from 'lucide-react'
 import {Seal} from './Emblems'
 import {Link,Go,Film,useCopy} from './ui'
 import {stages} from '@/lib/stages'
-import {byId} from '@/seo/directory'
+import {byId,network} from '@/seo/directory'
 import {makers,institutes} from '@/lib/partners'
 export function Home(){
  const {lang,t}=useCopy()
@@ -39,6 +39,15 @@ export function Home(){
     }].map(item=><article key={item.to}><Link className="story" to={item.to}><div className="storyphoto"><img src={item.photo} loading="lazy" alt=""/></div><h2>{item.title}<ArrowUpRight/></h2></Link>
       <p>{item.sub}</p><div className="twoLinks">{item.kids.map(([id,name])=><Link to={item.to+'#'+id} key={id}>{item.to==='/education'&&<img src={institutes[id as 'isg'|'ewa'].logo} alt=""/>}<span>{name}</span><ArrowUpRight size={18}/></Link>)}</div>
     </article>)}</div>
+  </section>
+  <section className="wrap business-index" aria-labelledby="home-companies">
+    <div className="sectionTitle">
+      <h2 id="home-companies">{t('კომპანიები და სერვისები','Companies and services')}</h2>
+      <Link className="textlink" to="/about#companies">{t('ჩვენ შესახებ','About us')}<ArrowRight/></Link>
+    </div>
+    <ul>{network.map(item=><li key={item.id}>
+      <Link to={item.path}><span><strong>{item[lang].label}</strong>{item[lang].topic}</span><ArrowUpRight size={19}/></Link>
+    </li>)}</ul>
   </section>
   <section className="wrap section guide-teaser"><h2>{t('რამდენი ბოთლი და ყუთი დაგჭირდებათ ღვინის ჩამოსასხმელად?', 'How many bottles and cases will your batch fill?')}</h2>
     <Go to="/guides">{t('მარნის გზამკვლევი','Winery guide')}</Go>

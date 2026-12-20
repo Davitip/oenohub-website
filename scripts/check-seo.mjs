@@ -84,3 +84,19 @@ for (const prefix of ['', '/en']) {
   assert.deepEqual(links, new Set(brands.map(r=>r.path)))
   assert(guide.includes('class="batch-results"'))
 }
+
+const guides = JSON.parse(readFileSync('src/seo/fieldGuides.json','utf8'))
+const businessProfiles = Object.entries(JSON.parse(readFileSync('src/seo/profiles.json','utf8')))
+for (const prefix of ['', '/en']) {
+  const home = readFileSync(join('dist',prefix,'index.html'),'utf8')
+  const directory = home.split('id="home-companies"')[1].split('</section>')[0]
+  const profiles = businessProfiles.filter(([,record]) => guides[record.id] || record.id==='winehub')
+  assert.equal(profiles.length,11)
+  for (const [path,record] of profiles) {
+    assert(directory.includes('href="'+prefix+path+'"'),path)
+    if(!guides[record.id])continue
+    const page=readFileSync(join('dist',prefix,path,'index.html'),'utf8')
+    const guide=guides[record.id][prefix?'en':'ka']
+    assert(page.includes('href="'+guide.url+'"') && page.includes('"relatedLink":"'+guide.url+'"') && page.includes(guide.title))
+  }
+}

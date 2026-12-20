@@ -1,5 +1,5 @@
 import { ArrowRight,ArrowUpRight,ChevronRight } from 'lucide-react'
-import { answerFor } from '@/seo/answers'
+import { answerFor, fieldGuideFor } from '@/seo/answers'
 import { isProposedMark } from '@/lib/companyMarks'
 import { byId, type Profile } from '@/seo/directory'
 import { Link,Go,useCopy } from './ui'
@@ -10,6 +10,7 @@ export function Business({item}:{item:Profile}){
   const {id,stage,logo,destination,related}=item
   const copy=item[lang]
   const reference=answerFor(id,lang)
+  const guide=fieldGuideFor(id,lang)
   const academy=stage==='education'
   const farm=id==='vineai'||id==='agroai'
   const more=academy?'/education#'+id:farm?'/smart-farming#'+id:'/ecosystem?stage='+stage
@@ -52,6 +53,10 @@ export function Business({item}:{item:Profile}){
           : <a className="textlink" href={reference.url} target="_blank" rel="noreferrer">{reference.label}<ArrowUpRight/></a>}
       </div>
     </section>}
+    {guide&&<aside className="wrap business-guide">
+      <span>{t('პრაქტიკული გზამკვლევი','Practical guide')}</span>
+      <a href={guide.url}>{guide.title}<ArrowUpRight size={19}/></a>
+    </aside>}
     {reference&&<div className="wrap"><Link className="textlink guide-jump" to="/guides">{t('მარნის გზამკვლევი და კალკულატორი','Winery guide and calculator')}<ArrowRight/></Link></div>}
     <nav className="wrap profile-next" aria-label={t('დაკავშირებული გვერდები','Related pages')}>
       {related.map(key=>{const other=byId(key)

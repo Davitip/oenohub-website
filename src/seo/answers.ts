@@ -1,3 +1,4 @@
+import fieldGuides from './fieldGuides.json'
 import type { CompanyId } from '@/lib/companies'
 
 type Answer = {
@@ -71,4 +72,9 @@ export function answerFor(id:string,lang:'ka'|'en'){
   const entry=answers[id as CompanyId]
   const [question,answer,label]=entry[lang]
   return {question,answer,label,url:lang==='en'&&entry.enUrl?entry.enUrl:entry.url}
+}
+
+export function fieldGuideFor(id:string, lang:'ka'|'en'){
+  if (!Object.hasOwn(fieldGuides, id)) return null
+  return fieldGuides[id as keyof typeof fieldGuides][lang]
 }
