@@ -10,7 +10,12 @@ assert.equal(new Set(routes.map(r => r.meta.description)).size, routes.length)
 assert.match(readFileSync('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/oenohub.ge\/sitemap.xml/)
 assert.match(readFileSync('dist/404.html', 'utf8'), /noindex/)
 const env = { ASSETS: { fetch: request => new Response(request.url) } }
+// Worker unit tests only matter if Cloudflare actually routes these paths to it.
+const patterns = JSON.parse(readFileSync('wrangler.jsonc','utf8')).assets.run_worker_first
 for (const route of routes) {
+  for(const path of [route.path,route.path.replace(/(.)\/$/,'$1'),route.path+'index.html']) {
+    assert(patterns.some(p=>p.endsWith('*')?path.startsWith(p.slice(0,-1)):p===path), 'Worker bypassed for '+path)
+  }
   verifyPage(readFileSync(join('dist', route.path, 'index.html'), 'utf8'), route)
   const direct = await worker.fetch(new Request(route.url), env)
   assert.equal(direct.status, 200)
