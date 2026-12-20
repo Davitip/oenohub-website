@@ -1,7 +1,7 @@
 import { useState,type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { ArrowRight,ArrowUpRight,ChevronDown } from 'lucide-react'
-import {byId,profiles} from '@/seo/directory'
+import {byId,profiles,network} from '@/seo/directory'
 import {stages} from '@/lib/stages'
 import {institutes} from '@/lib/partners'
 import { companyMarks } from '@/lib/companyMarks'
@@ -66,10 +66,17 @@ export function School(){
  </>
 }
 export function About(){
- const {d,t}=useCopy()
+ const {d,t,lang}=useCopy()
  return <>
   <section className="about"><img className="estate" src="/estate.webp" alt=""/><div className="wrap"><p className="label"><span/>{d.nav.about}</p><h1>OenoHub.ge</h1>
   <p className="deck">{t('ერთ სივრცეში ვაერთიანებთ 11 კომპანიას, რომლებიც მევენახეებსა და მეღვინეებს ვენახის მოვლაში, წარმოებასა და გაყიდვებში ეხმარებიან.','We bring together 11 companies that support growers and winemakers in the vineyard, the cellar and the market.')}</p><Film/></div></section>
+  <section id="companies" className="wrap network section">
+   <h2>{t('რომელი კომპანიები შედიან OenoHub-ში?', 'Which companies are part of OenoHub?')}</h2>
+   <p>{t('აქ ნახავთ 11 კომპანიის პროფილს. საერთაშორისო ბრენდების გვერდებზე გაეცნობით საქართველოში ხელმისაწვდომ პროდუქტებსა და მომსახურებას.', 'The directory covers 11 businesses in Georgia. For international brands, each profile covers the products and services available locally.')}</p>
+   <ul>{network.map(p=><li key={p.id}><Link to={p.path}>
+     <span><strong>{p[lang].label}</strong>{p[lang].topic}</span><ArrowRight aria-hidden/>
+   </Link></li>)}</ul>
+  </section>
   <div className="wrap"><section className="section aboutContent"><h2>{d.about.story.heading}</h2><div>{d.about.timeline.stages.map((s,i)=><details key={s.title} open={i===0}><summary>{s.title}<ChevronDown/></summary><p>{s.text}</p></details>)}
   <Go to="/ecosystem">{t('ბრენდების გაცნობა','Meet the brands')}</Go></div></section></div>
  </>

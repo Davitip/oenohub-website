@@ -55,3 +55,19 @@ for (const prefix of ['', '/en']) {
   }
   console.log(names.size,'unique businesses linked and prerendered for',prefix||'/')
 }
+
+for (const prefix of ['', '/en']) {
+  const dir = readFileSync(join('dist',prefix,'about/index.html'),'utf8')
+  const json = doc => JSON.parse(doc.match(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])['@graph']
+  const members = json(dir).find(item=>item['@type']==='ItemList').itemListElement
+  assert.equal(new Set(members.map(m=>m.url)).size,11)
+  for (const {url} of members) {
+    const path = new URL(url).pathname
+    assert(dir.includes('href="'+path+'"'))
+    const profile = readFileSync(join('dist',path,'index.html'),'utf8')
+    const q = json(profile).find(i=>i['@type']==='ItemPage').hasPart
+    const body = profile.split('<body')[1]
+    assert(body.includes(q.name) && body.includes(q.acceptedAnswer.text),url)
+    if(q.acceptedAnswer.citation)assert(body.includes('href="'+q.acceptedAnswer.citation.replaceAll('&','&amp;')+'"'),url)
+  }
+}

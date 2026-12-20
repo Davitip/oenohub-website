@@ -1,4 +1,5 @@
 import { ArrowRight,ArrowUpRight,ChevronRight } from 'lucide-react'
+import { answerFor } from '@/seo/answers'
 import { isProposedMark } from '@/lib/companyMarks'
 import { byId, type Profile } from '@/seo/directory'
 import { Link,Go,useCopy } from './ui'
@@ -8,6 +9,7 @@ export function Business({item}:{item:Profile}){
   const {t,lang,d}=useCopy()
   const {id,stage,logo,destination,related}=item
   const copy=item[lang]
+  const reference=answerFor(id,lang)
   const academy=stage==='education'
   const farm=id==='vineai'||id==='agroai'
   const more=academy?'/education#'+id:farm?'/smart-farming#'+id:'/ecosystem?stage='+stage
@@ -42,6 +44,14 @@ export function Business({item}:{item:Profile}){
         <Link className="textlink" to={'/contact?'+query}>{t('მოგვწერეთ','Contact us')}<ArrowRight/></Link>
       </div>
     </section>
+    {reference&&<section className="wrap profile-advice reference">
+      <h2>{reference.question}</h2>
+      <div><p>{reference.answer}</p>
+        {id==='winehub'
+          ? <Link className="textlink" to={'/contact?'+query}>{reference.label}<ArrowRight/></Link>
+          : <a className="textlink" href={reference.url} target="_blank" rel="noreferrer">{reference.label}<ArrowUpRight/></a>}
+      </div>
+    </section>}
     <nav className="wrap profile-next" aria-label={t('დაკავშირებული გვერდები','Related pages')}>
       {related.map(key=>{const other=byId(key)
         return <Link key={key} to={other.path}><div><strong>{other[lang].label}</strong><span>{other[lang].topic}</span></div><ArrowRight/></Link>

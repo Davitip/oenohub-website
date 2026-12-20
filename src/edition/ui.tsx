@@ -47,7 +47,7 @@ export function Foot(){
  return <footer><div className="wrap">
   <div className="closing"><h2>{t('დაგვიკავშირდით','Get in touch')}</h2><Go to="/contact" light>{t('მოგვწერეთ','Write to us')}</Go></div>
   <div className="contacts"><Brand light/><a href="mailto:info@oenohub.ge">info@oenohub.ge</a><a href="tel:+995510102090">+995 510 10 20 90</a><span>{d.footer.city}</span></div>
-  <div className="base"><span>{d.footer.rights}</span><a href="#top">{t('დასაწყისი','Back to top')} <ArrowUp size={16}/></a></div>
+  <div className="base"><span>{d.footer.rights}</span><Link to="/about#companies">{t('ყველა კომპანია','All companies')}</Link><a href="#top">{t('დასაწყისი','Back to top')} <ArrowUp size={16}/></a></div>
  </div></footer>
 }
 export function Film(){

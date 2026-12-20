@@ -1,4 +1,5 @@
 import records from './profiles.json'
+import { COMPANIES } from '@/lib/companies'
 import { allListings } from '@/lib/stages'
 import { institutes } from '@/lib/partners'
 import { isProposedMark } from '@/lib/companyMarks'
@@ -22,7 +23,7 @@ const products=new Set(['aeb','dorsan','filtrox','vidrala','estal','agglotap','p
 export const profiles:Profile[]=Object.entries(records).map(([path,data])=>{
   const item=schools[data.id] ?? allListings.find(b=>b.id===data.id)
   if(!item)throw new Error('Missing business '+data.id)
-  return {...data,path,logo:item.logo,destination:item.url,sameAs:official[data.id],
+  return {...data,path,logo:item.logo,destination:official[data.id] && !products.has(data.id) ? official[data.id] : item.url,sameAs:official[data.id],
     schemaType:data.stage==='education'?'EducationalOrganization':products.has(data.id)?'Brand':'Organization'}
 })
 export function byId(id:string) {
@@ -30,12 +31,14 @@ export function byId(id:string) {
   if(!p)throw new Error('Unknown business '+id)
   return p
 }
+export const network = profiles.filter(p=>COMPANIES.some(c=>c.id===p.id))
 export const entityId=(p:Profile)=>'https://oenohub.ge'+p.path+'#entity'
 export function entity(p:Profile,lang:'ka'|'en'){
   const copy=p[lang]
   return {
     '@id':entityId(p), '@type':p.schemaType,
     name:copy.label,description:copy.description,
+    url:p.sameAs ?? 'https://oenohub.ge'+(lang==='en'?'/en':'')+p.path,
     ...(p.sameAs?{sameAs:[p.sameAs]}:{}),
     ...(isProposedMark(p.logo)?{}:{logo:'https://oenohub.ge'+p.logo}),
     ...(p.id==='gs'?{alternateName:['GSC','GS Consulting']}:{}),

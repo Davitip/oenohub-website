@@ -42,3 +42,20 @@ img[src="/partners/ewa.png"]{background:#35111d;padding:8px 10px}
  .profile-next a+a{border-top:1px solid var(--line)}
  .entries article .business-link{font-size:13px;gap:5px;margin-top:14px}
 }
+.reference,.network+.wrap>.aboutContent{border-top:1px solid var(--line)}
+.reference p{margin-top:0}
+.network{scroll-margin-top:100px}
+.network h2{max-width:24em;font-size:clamp(28px,3vw,54px);line-height:1.35}
+.network p{max-width:67ch;color:var(--sub);line-height:1.75;margin:20px 0 38px}
+.network ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6vw;padding:0;list-style:none}
+.network li{border-top:1px solid var(--line)}
+.network li a{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:21px 0;color:var(--sub);font-size:clamp(14px,1.12vw,18px);line-height:1.6}
+.network li strong{display:block;font:420 clamp(23px,2vw,36px)/1.38 var(--serif);color:var(--red);margin-bottom:4px}
+.network li svg{color:var(--red);flex:none}
+.network li a:hover strong{text-decoration:underline;text-underline-offset:4px}
+footer .base{flex-wrap:wrap;gap:14px 24px}
+@media(max-width:759px){
+ .network ul{grid-template-columns:minmax(0,1fr)}
+ .business .reference{gap:14px}
+ .reference .textlink{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}

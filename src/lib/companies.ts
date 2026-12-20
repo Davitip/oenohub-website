@@ -44,21 +44,21 @@ export const COMPANIES: Company[] = [
     name: 'WineLens.ge',
     logo: companyMarks.winelens,
     category: 'tech',
-    url: 'https://winelens.ge',
+    url: 'https://www.winelens.ge/',
   },
   {
     id: 'vineai',
     name: 'VineAI.ge',
     logo: companyMarks.vineai,
     category: 'tech',
-    url: 'https://vineai.ge',
+    url: 'https://www.vineai.ge/',
   },
   {
     id: 'agroai',
     name: 'AgroAI.ge',
     logo: companyMarks.agroai,
     category: 'tech',
-    url: 'https://agroai.ge',
+    url: 'https://www.agroai.ge/',
   },
   {
     id: 'oeno',
@@ -100,7 +100,7 @@ export const COMPANIES: Company[] = [
     name: 'Prime Logistics',
     logo: companyMarks.primelogistics,
     category: 'logistics',
-    url: 'https://primelogistics.ge',
+    url: 'https://www.primelogistics.ge/',
   },
   {
     id: 'gs',

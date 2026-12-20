@@ -2,7 +2,8 @@ import type { Lang } from '@/i18n/LanguageContext'
 import { localizedPath } from '@/i18n/localePath'
 import sections from './pages.json'
 import profilesJson from './profiles.json'
-import { byId, profiles, entity, entityId } from './directory'
+import { answerFor } from './answers'
+import { byId, profiles, entity, entityId, network } from './directory'
 import { allListings } from '@/lib/stages'
 import { makers } from '@/lib/partners'
 
@@ -88,13 +89,16 @@ export function updateHead(pathname: string, lang: Lang) {
       { '@type': 'ListItem', position: profile ? 3 : 2, name: label, item: url },
     ],
   }
-  const listing = path === '/ecosystem/' ? allListings.map(b=>byId(b.id))
+  const reference = profile ? answerFor(profile.id,lang) : null
+  const listing = path === '/about/' ? network
+    : path === '/ecosystem/' ? allListings.map(b=>byId(b.id))
     : path === '/education/' ? profiles.filter(p=>p.stage==='education')
     : path === '/smart-farming/' ? [byId('vineai'),byId('agroai')]
     : path === '/' ? Object.keys(makers).map(byId) : []
   const list = {
     '@type':'ItemList', '@id':url+'#list',
-    name: path==='/' ? (ka?'საერთაშორისო პარტნიორები':'International partners') : label,
+    name: path==='/about/' ? (ka?'OenoHub-ის კომპანიები':'OenoHub companies')
+      : path==='/' ? (ka?'საერთაშორისო პარტნიორები':'International partners') : label,
     numberOfItems:listing.length,
     itemListElement:listing.map((p,i)=>({
       '@type':'ListItem',position:i+1,name:p[lang].label,
@@ -106,7 +110,12 @@ export function updateHead(pathname: string, lang: Lang) {
     inLanguage: lang, isPartOf: { '@id': website['@id'] },
     primaryImageOfPage: { '@type': 'ImageObject', url: origin + page.image },
     ...(profile ? {mainEntity:{'@id':entityId(profile)}} : {}),
-    ...(listing.length ? {[path==='/'?'mentions':'mainEntity']:{'@id':list['@id']}} : {}),
+    ...(reference ? {hasPart:{
+      '@type':'Question',name:reference.question,inLanguage:lang,
+      acceptedAnswer:{'@type':'Answer',text:reference.answer,
+        ...(profile?.id==='winehub'?{}:{citation:reference.url})}
+    }} : {}),
+    ...(listing.length ? {[path==='/'||path==='/about/'?'mentions':'mainEntity']:{'@id':list['@id']}} : {}),
     ...(path === '/' ? {} : { breadcrumb: { '@id': breadcrumb['@id'] } }),
     ...(path === '/about/' || path === '/contact/' ? { about: { '@id': organization['@id'] } } : {}),
   }
